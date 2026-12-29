@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PickTV.Core\PickTV.Core.csproj" />
+    <ProjectReference Include="..\PickTV.Network\PickTV.Network.csproj" />
+    <ProjectReference Include="..\PickTV.Player\PickTV.Player.csproj" />
+  </ItemGroup>
+
+  <!--
+    play-test 诊断需要 Assets\nodejs\node.exe 与 Assets\spider\spiderHost.js。
+    这里复用 PickTV.WinUI 的 Assets 链接到测试输出目录，避免再维护一份。
+  -->
+  <ItemGroup>
+    <None Include="..\PickTV.WinUI\Assets\nodejs\node.exe"
+          Link="Assets\nodejs\node.exe"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\PickTV.WinUI\Assets\nodejs\node.exe')" />
+    <None Include="..\PickTV.WinUI\Assets\spider\*.js"
+          Link="Assets\spider\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\PickTV.WinUI\Assets\spider\spiderHost.js')" />
+  </ItemGroup>
+
+</Project>

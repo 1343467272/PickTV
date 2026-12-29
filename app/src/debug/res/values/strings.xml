@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug 包与 Release 包会同时装在测试机上，因此调试版在桌面显示为 “… debug”，便于一眼区分。
+  这里只覆盖名称，其余字符串仍来自 main。
+-->
+<resources>
+    <string name="app_name">TV debug</string>
+</resources>

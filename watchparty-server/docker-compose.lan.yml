@@ -1,0 +1,64 @@
+name: picktv-watchparty-lan
+
+services:
+  livekit:
+    image: "${IMAGE_REGISTRY:-docker.m.daocloud.io}/livekit/livekit-server:v1.9.6"
+    command: ["--node-ip", "${LAN_IP:?set LAN_IP in .env.lan}"]
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        bind_addresses:
+          - "0.0.0.0"
+        rtc:
+          tcp_port: 7881
+          port_range_start: 50000
+          port_range_end: 50100
+          use_external_ip: false
+        turn:
+          enabled: true
+          udp_port: 3478
+        room:
+          empty_timeout: 600
+          max_participants: 50
+        logging:
+          level: info
+          json: true
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+  watchparty:
+    image: "${WATCHPARTY_IMAGE:-picktv-watchparty-server:release-amd64}"
+    pull_policy: never
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - livekit
+    environment:
+      LISTEN_ADDR: :8080
+      PUBLIC_URL: "http://${LAN_IP}:8080"
+      LIVEKIT_URL: "ws://${LAN_IP}:7880"
+      LIVEKIT_API_URL: http://127.0.0.1:7880
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET}"
+      CREATE_KEY: "${CREATE_KEY}"
+      SESSION_SECRET: "${SESSION_SECRET}"
+      DATABASE_PATH: /data/watchparty.db
+    volumes:
+      - watchparty-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+volumes:
+  watchparty-data:

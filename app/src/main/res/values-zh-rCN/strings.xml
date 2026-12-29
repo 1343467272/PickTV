@@ -1,0 +1,692 @@
+<resources xmlns:xliff="http://schemas.android.com/apk/res-auto">
+
+    <!-- App -->
+    <string name="app_name">影视</string>
+
+    <!-- Live -->
+    <string name="live_pass">密码</string>
+    <string name="live_refresh">刷新</string>
+    <string name="live_line">线路 <xliff:g name="name">%s</xliff:g></string>
+
+    <!-- Detail -->
+    <string name="detail_title"><xliff:g name="name">%1$s</xliff:g>：<xliff:g name="site">%2$s</xliff:g></string>
+    <string name="detail_site">站源：<xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_year">年份：<xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_area">地区：<xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_type">类型：<xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_director">导演：<xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_actor">演员：<xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_content">简介：<xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_desc">简介</string>
+
+    <!-- Keep -->
+    <string name="keep">收藏</string>
+    <string name="keep_add">已加入收藏</string>
+    <string name="keep_del">已取消收藏</string>
+
+    <!-- Play -->
+    <string name="play">播放</string>
+    <string name="pause">暂停</string>
+    <string name="play_op">片头</string>
+    <string name="play_ed">片尾</string>
+    <string name="play_ed_no_duration">还没获取到影片时长，暂时无法标记片尾</string>
+    <string name="play_ed_no_position">已经播放到结尾，无法标记片尾</string>
+    <string name="play_ed_marked">已标记片尾：剩 %1$s</string>
+    <string name="play_op_no_duration">还没获取到影片时长，暂时无法标记片头</string>
+    <string name="play_op_no_position">请先播放一点，再标记片头</string>
+    <string name="play_op_too_late">只能在前 %1$s 内标记片头</string>
+    <string name="play_exo">EXO</string>
+    <string name="play_next">下集</string>
+    <string name="play_prev">上集</string>
+    <string name="play_stop">停止</string>
+    <string name="play_repeat">循环</string>
+    <string name="play_forward">→</string>
+    <string name="play_backward">←</string>
+    <string name="play_speed">1.00</string>
+    <string name="play_reset">刷新</string>
+    <string name="play_decode">硬解</string>
+    <string name="play_timer">定时</string>
+    <string name="play_title">章节</string>
+    <string name="play_scale">原始</string>
+    <string name="play_config">配置</string>
+    <string name="play_change">换源</string>
+    <string name="play_invert">反转</string>
+    <string name="play_across">跨类</string>
+    <string name="play_reverse">倒序</string>
+    <string name="play_track_text">字幕</string>
+    <string name="play_track_audio">音轨</string>
+    <string name="play_track_video">视轨</string>
+    <string name="offset_text">字幕偏移</string>
+    <string name="offset_audio">音轨偏移</string>
+    <string name="offset_setting">偏移设置</string>
+    <string name="play_forward_hint">已切换正序播放</string>
+    <string name="play_backward_hint">已切换倒序播放</string>
+    <string name="play_ready">准备播放：<xliff:g name="name">%s</xliff:g></string>
+    <string name="play_switch_flag">正在切换线路至「<xliff:g name="name">%s</xliff:g>」</string>
+    <string name="play_switch_site">正在切换站源至「<xliff:g name="name">%s</xliff:g>」</string>
+    <string name="play_switch_parse">正在切换解析至「<xliff:g name="name">%s</xliff:g>」</string>
+
+    <!-- Danmaku Setting -->
+    <string name="danmaku">弹幕</string>
+    <string name="danmaku_select">选择弹幕</string>
+    <string name="danmaku_save_local">保存弹幕到本地</string>
+    <string name="danmaku_save_local_done">弹幕已保存</string>
+    <string name="danmaku_save_local_failed">保存弹幕失败</string>
+    <string name="danmaku_link_associate">输入链接关联</string>
+    <string name="danmaku_link_hint">粘贴播放页链接</string>
+    <string name="danmaku_setting">弹幕设置</string>
+    <string name="danmaku_text_size">字体缩放</string>
+    <string name="danmaku_transparency">透明度</string>
+    <string name="danmaku_text_bold">粗体</string>
+    <string name="danmaku_style_mode">字体效果</string>
+    <string name="danmaku_style_none">无</string>
+    <string name="danmaku_style_shadow">阴影</string>
+    <string name="danmaku_style_stroke">描边</string>
+    <string name="danmaku_style_projection">投影</string>
+    <string name="danmaku_shadow_transparency">阴影透明度</string>
+    <string name="danmaku_stroke_width">描边宽度</string>
+    <string name="danmaku_projection_offset_x">投影水平偏移</string>
+    <string name="danmaku_projection_offset_y">投影垂直偏移</string>
+    <string name="danmaku_projection_transparency">投影透明度</string>
+    <string name="danmaku_color_mode">颜色模式</string>
+    <string name="danmaku_color_default">原色</string>
+    <string name="danmaku_color_colorful">彩色</string>
+    <string name="danmaku_color_gradient">渐变</string>
+    <string name="danmaku_color_override_hint">弹幕原始颜色将被忽略</string>
+    <string name="danmaku_auto">自动</string>
+    <string name="danmaku_duration">滚动时间</string>
+    <string name="danmaku_fixed_duration">固定显示时间</string>
+    <string name="danmaku_scroll_fixed_velocity">滚动弹幕固定速度</string>
+    <string name="danmaku_time_offset">时间偏移</string>
+    <string name="danmaku_max_on_screen">最多同时显示</string>
+    <string name="danmaku_scroll_area_ratio">滚动区域</string>
+    <string name="danmaku_max_scroll_lines">最大滚动行数</string>
+    <string name="danmaku_max_top_lines">最大顶部行数</string>
+    <string name="danmaku_max_bottom_lines">最大底部行数</string>
+    <string name="danmaku_line_spacing">垂直间距</string>
+    <string name="danmaku_scroll_gap_ratio">水平间距</string>
+    <string name="danmaku_massive_mode">海量弹幕（允许重叠）</string>
+    <string name="danmaku_show_scroll">滚动弹幕</string>
+    <string name="danmaku_show_top">顶部固定</string>
+    <string name="danmaku_show_bottom">底部固定</string>
+    <string name="danmaku_show_reverse">反向滚动</string>
+    <string name="danmaku_show_positioned">定位弹幕</string>
+    <string name="danmaku_show_subtitle">字幕型</string>
+    <string name="danmaku_show_special">特效型</string>
+    <string name="danmaku_section_appearance">外观</string>
+    <string name="danmaku_section_display">显示</string>
+    <string name="danmaku_section_timing">时间</string>
+    <string name="danmaku_section_density">密度</string>
+    <string name="danmaku_reset">重置</string>
+
+    <!-- Parse -->
+    <string name="parse">解析</string>
+    <string name="parse_god">超级解析</string>
+    <string name="parse_from">解析来自：<xliff:g name="name">%s</xliff:g></string>
+
+    <!-- Push -->
+    <string name="push">推送</string>
+
+    <!-- Setting -->
+    <string name="setting_vod">点播</string>
+    <string name="setting_live">直播</string>
+    <string name="setting_wall">壁纸</string>
+    <string name="setting_player">播放设置</string>
+    <string name="setting_danmaku">弹幕设置</string>
+    <string name="setting_incognito">无痕模式</string>
+    <string name="setting_auto_sync">自动同步观看历史</string>
+    <string name="setting_theme_color">主题色彩</string>
+    <string name="setting_auto">自动</string>
+    <string name="setting_custom">自定义</string>
+    <string name="setting_size">图片尺寸</string>
+    <string name="setting_doh">DNS</string>
+    <string name="dns_system">系统</string>
+    <string name="dns_custom_doh">自定义 DoH…</string>
+    <string name="dns_custom_server">自定义 DNS 服务器…</string>
+    <string name="dns_doh_hint">https://doh.example.com/dns-query</string>
+    <string name="dns_doh_info">填写 DoH 查询地址；若该域名本身解析不了，可在后面用空格追加 Bootstrap IP。</string>
+    <string name="dns_server_hint">223.5.5.5</string>
+    <string name="dns_server_info">填写 DNS 服务器地址，端口可省略（如 223.5.5.5:53）。</string>
+    <string name="dns_invalid">地址格式不正确</string>
+    <string name="setting_proxy">Proxy</string>
+    <string name="setting_cache">缓存</string>
+    <string name="setting_backup">备份</string>
+    <string name="setting_restore">恢复</string>
+    <string name="setting_version">版本</string>
+    <string name="update_latest">已是最新版本</string>
+    <string name="update_found">发现新版本 %1$s</string>
+    <string name="update_downloading">正在下载更新…</string>
+    <string name="update_failed">检查更新失败</string>
+    <string name="update_permission">请先允许安装未知来源应用，然后重试</string>
+    <string name="setting_choose">选择</string>
+    <string name="setting_off">关</string>
+    <string name="setting_on">开</string>
+
+    <!-- Backup & Restore -->
+    <string name="restore_select">选择备份</string>
+    <string name="restore_success">恢复成功</string>
+    <string name="restore_fail">恢复失败</string>
+    <string name="backup_success">备份成功</string>
+    <string name="backup_fail">备份失败</string>
+
+    <!-- Player -->
+    <string name="player">播放核心</string>
+    <string name="player_render">渲染方式</string>
+    <string name="player_scale">缩放比例</string>
+    <string name="player_libass">字幕渲染</string>
+    <string name="player_caption">字幕样式</string>
+    <string name="player_background">后台播放</string>
+    <string name="player_audio_decode">音频软解</string>
+    <string name="player_video_decode">视频软解</string>
+    <string name="player_aac_track">AAC优先</string>
+    <string name="player_dolby_vision_output">杜比视界输出</string>
+    <string name="player_audio_pass_through">音频直通</string>
+    <string name="player_video_preset">画质预设</string>
+    <string name="player_windows_fetch">从 Windows 取流</string>
+    <string name="player_windows_fetch_host">Windows 服务地址</string>
+    <string name="player_windows_fetch_profile">画质档位</string>
+    <string name="player_windows_fetch_transcode_only">仅转码（不做画质处理）</string>
+    <string name="player_spider_proxy">蜘蛛代理（供电脑使用）</string>
+    <string name="player_spider_proxy_address">本机蜘蛛地址</string>
+    <string name="player_spider_proxy_tip">在电脑端「使用安卓蜘蛛代理」里填入该地址</string>
+    <string name="windows_fetch_host_empty">未设置</string>
+    <string name="windows_fetch_host_hint">192.168.0.4:8099</string>
+    <string name="windows_fetch_starting">正在请求 Windows 取流…</string>
+    <string name="windows_fetch_failed">Windows 取流失败，已回退直连</string>
+    <string name="party_windows_fetch_blocked">使用 Windows 取流时不支持一起看</string>
+    <string name="player_adblock">智能去广</string>
+    <string name="player_tunnel">隧道模式</string>
+    <string name="player_buffer">缓冲时间</string>
+    <string name="player_speed">长按倍速</string>
+    <string name="player_ua">User-Agent</string>
+    <string name="player_preload_next">预加载下一集</string>
+    <string name="player_preload_cache">清除预加载缓存</string>
+    <string name="player_preload_progress">预加载触发进度</string>
+    <string name="player_preload_cache_percent">预加载缓存比例</string>
+    <string name="player_startup_race">并线起播</string>
+    <string name="player_startup_lines">并线起播线路数</string>
+    <string name="player_multi_conn">多连接加速</string>
+    <string name="player_multi_conn_count">连接数</string>
+    <string name="player_list_preload">列表预加载</string>
+    <string name="player_list_preload_sites">搜索预加载站点数</string>
+    <string name="player_list_preload_history">历史预加载数量</string>
+    <string name="player_list_preload_content">预缓存视频内容</string>
+    <string name="player_list_preload_seconds">预缓存时长</string>
+    <string name="player_list_preload_auto_clear">自动清除缓存</string>
+    <string name="preload_cache_cleared">预加载缓存已清除</string>
+    <string name="preload_cache_size">预加载缓存：%1$s</string>
+
+    <!-- Danmaku -->
+    <string name="danmaku_load">弹幕加载</string>
+    <string name="danmaku_api">搜索接口</string>
+    <string name="danmaku_api_hint">每行一个接口（也可用逗号分隔），按顺序依次尝试</string>
+    <string name="danmaku_auto_load">自动搜索</string>
+    <string name="danmaku_auto_load_show">自动加载弹幕（本剧）</string>
+    <string name="danmaku_auto_load_show_follow">自动加载弹幕（本剧）：跟随全局</string>
+    <string name="danmaku_auto_load_show_on">自动加载弹幕（本剧）：已开启</string>
+    <string name="danmaku_auto_load_show_off">自动加载弹幕（本剧）：已关闭</string>
+    <string name="danmaku_auto_load_show_enabled">已单独开启本剧的自动加载，其它剧不受影响</string>
+    <string name="danmaku_auto_load_show_disabled">已单独关闭本剧的自动加载，其它剧不受影响</string>
+    <string name="danmaku_auto_load_show_reset">已恢复跟随全局设置</string>
+    <string name="danmaku_auto_load_override_count">%1$d 部剧单独开启</string>
+    <string name="danmaku_spider_first">爬虫优先</string>
+    <string name="danmaku_ch_convert">繁简转换</string>
+    <string name="danmaku_ch_convert_off">不转换</string>
+    <string name="danmaku_ch_convert_simple">转为简体</string>
+    <string name="danmaku_ch_convert_traditional">转为繁体</string>
+    <string name="danmaku_smart_color">智能变色</string>
+    <string name="danmaku_merge">重复合并</string>
+    <string name="danmaku_merge_off">关闭</string>
+    <string name="danmaku_associate">360kan 自动关联</string>
+    <string name="danmaku_fallback">兜底节点</string>
+    <string name="danmaku_fallback_hint">每行一个节点（也可用逗号分隔），按顺序依次尝试</string>
+    <string name="danmaku_tmdb_key">TMDB 密钥</string>
+
+    <!-- Search -->
+    <string name="search_keyword">关键字…</string>
+    <string name="search_record">历史</string>
+    <string name="search_suggest">建议</string>
+    <string name="search_hot">热搜</string>
+    <string name="search_empty">未搜索到结果</string>
+    <string name="search_node_failed">Node 片源搜索失败或超时</string>
+    <string name="search_sort_title">排序方式</string>
+    <string name="search_sort_quality">画质</string>
+    <string name="search_sort_speed">速度</string>
+    <string name="search_sort_composite">综合</string>
+    <string name="search_sort_button">排序：%1$s</string>
+
+    <!-- Dialog -->
+    <string name="dialog_edit">修改</string>
+    <string name="dialog_positive">确定</string>
+    <string name="dialog_negative">取消</string>
+    <string name="dialog_select_title">选择章节</string>
+    <string name="dialog_config_hint">请输入配置…</string>
+    <string name="dialog_config_name">请输入名称…</string>
+    <string name="dialog_config_url">请输入地址…</string>
+
+    <!-- Error -->
+    <string name="error_config_get">配置取得失败</string>
+    <string name="error_play_next">已经是最后一集了！</string>
+    <string name="error_play_prev">已经是第一集了！</string>
+    <string name="error_play_parse">播放地址解析失败</string>
+    <string name="error_play_drm">此设备不支持所需的 DRM scheme</string>
+    <string name="error_play_url">播放地址加载失败</string>
+    <string name="error_play_flag">暂无线路数据</string>
+    <string name="error_play_timeout">连接超时</string>
+    <string name="error_play_tvbus">错误代码：<xliff:g name="name">%s</xliff:g></string>
+    <string name="error_detail">暂无播放数据</string>
+    <string name="error_empty">这里什麽都没有 👀</string>
+
+    <!-- Crash -->
+    <string name="crash_info">发生意外错误\n抱歉给您带来不便</string>
+    <string name="crash_restart">重新启动</string>
+    <string name="crash_details">错误信息</string>
+    <string name="crash_details_title">错误信息</string>
+    <string name="crash_details_close">关闭</string>
+
+    <!-- Hint -->
+    <string name="copied">已复制</string>
+
+    <!-- UNIT -->
+    <string name="all">全部</string>
+    <string name="yes">有</string>
+    <string name="none">无</string>
+    <string name="times">倍</string>
+    <string name="lines">行</string>
+
+    <string-array name="select_decode">
+        <item>软解</item>
+        <item>硬解</item>
+    </string-array>
+
+    <string-array name="select_dolby_vision_output">
+        <item>自动</item>
+        <item>视为支持</item>
+        <item>视为不支持</item>
+    </string-array>
+
+    <string-array name="select_video_preset">
+        <item>关闭</item>
+        <item>自然</item>
+        <item>鲜艳</item>
+        <item>清晰</item>
+        <item>明亮</item>
+        <item>影院</item>
+        <item>柔和</item>
+        <item>暖色</item>
+        <item>冷色</item>
+        <item>护眼</item>
+        <item>动漫</item>
+        <item>运动</item>
+        <item>游戏</item>
+    </string-array>
+
+    <string-array name="select_windows_fetch_profile">
+        <item>关闭</item>
+        <item>轻锐化</item>
+        <item>Anime4K 轻修复</item>
+        <item>Anime4K 标准修复</item>
+        <item>Anime4K 强修复</item>
+        <item>Anime4K 放大 2 倍</item>
+    </string-array>
+
+    <string-array name="select_size">
+        <item>小</item>
+        <item>中</item>
+        <item>大</item>
+        <item>特大</item>
+    </string-array>
+
+    <string-array name="select_scale">
+        <item>原始</item>
+        <item>16:9</item>
+        <item>4:3</item>
+        <item>填充</item>
+        <item>裁剪</item>
+    </string-array>
+
+    <string-array name="select_reset">
+        <item>刷新</item>
+        <item>重播</item>
+    </string-array>
+
+    <string-array name="select_caption">
+        <item>预设</item>
+        <item>系统</item>
+    </string-array>
+
+    <string-array name="select_track">
+        <item>选择音轨</item>
+        <item>选择视轨</item>
+        <item>选择字幕</item>
+    </string-array>
+
+    <!-- 共同观影 -->
+    <string name="party_title">一起看</string>
+    <string name="party_tab_detail">视频详情</string>
+    <string name="party_tab_chat">聊天</string>
+    <string name="party_not_joined">未加入一起看房间，点击上方「一起看」创建或加入。</string>
+    <string name="party_room">房间 %s</string>
+    <string name="party_server">服务器地址（HTTPS）</string>
+    <string name="party_nickname">昵称</string>
+    <string name="party_create_key">建房密钥</string>
+    <string name="party_code">6 位房间码（建房可选）</string>
+    <string name="party_save">保存配置</string>
+    <string name="party_create">创建房间</string>
+    <string name="party_share_sources">向房间成员共享片源配置</string>
+    <string name="party_join">加入房间</string>
+    <string name="party_scan">扫描邀请二维码</string>
+    <string name="party_invite_found">已从剪贴板读取邀请</string>
+    <string name="party_invite_joining">正在通过剪贴板邀请加入房间…</string>
+    <string name="history_sync_source_mismatch">两端当前片源不同，未同步历史记录</string>
+    <string name="sync_server_title">自建同步服务器</string>
+    <string name="sync_server_hint">同步服务器地址，如 http://192.168.1.10:9979 或 http://host:9979?token=xxx</string>
+    <string name="sync_server_all">双向同步</string>
+    <string name="sync_server_push">仅上传</string>
+    <string name="sync_server_pull">仅拉取</string>
+    <string name="sync_server_empty">请先输入服务器地址</string>
+    <string name="sync_server_invalid">服务器地址无效</string>
+    <string name="sync_server_all_done">已完成与服务器同步</string>
+    <string name="sync_server_push_done">已上传历史到服务器</string>
+    <string name="sync_server_pull_done">已从服务器合并历史</string>
+    <string name="sync_server_fail">连接同步服务器失败</string>
+    <string name="party_members">成员</string>
+    <string name="party_chat_hint">发送消息</string>
+    <string name="party_unread">%d 条未读消息 · 点击聊天记录标为已读</string>
+    <string name="party_unread_zero">没有未读消息</string>
+    <string name="party_send">发送</string>
+    <string name="party_mic_on">麦克风已开启</string>
+    <string name="party_mic_off">麦克风已静音</string>
+    <string name="party_mute">静音</string>
+    <string name="party_unmute">开麦</string>
+    <string name="party_audio_route">音频输出</string>
+    <string name="party_route_failed">无法切换音频输出</string>
+    <string name="party_duck">有人说话时降低视频音量</string>
+    <string name="party_members_hint">点击成员名字可调节对方语音音量</string>
+    <string name="party_remote_volume">%1$s 的语音音量</string>
+    <string name="party_remote_volume_value">%1$d%%</string>
+    <string name="party_remote_volume_reset">恢复默认</string>
+    <string name="party_remote_volume_hint">只调整对方说话的语音音量，不影响影片声音。</string>
+    <string name="party_mix">声音比例</string>
+    <string name="party_mix_title">成员语音与视频声音比例</string>
+    <string name="party_mix_value">语音 %1$d%% · 视频 %2$d%%</string>
+    <string name="party_mix_video">视频为主</string>
+    <string name="party_mix_voice">语音为主</string>
+    <string name="party_mix_hint">拖动滑杆调节成员语音与视频声音的比例：中间为 1:1，两端分别为只听视频、只听语音。</string>
+    <string name="party_mix_reset">重置为 1:1</string>
+    <string name="party_chat_popups">显示聊天消息弹窗</string>
+    <string name="party_request_control">申请控制</string>
+    <string name="party_manage">管理成员</string>
+    <string name="party_share">分享邀请</string>
+    <string name="party_leave">离开</string>
+    <string name="party_close">结束房间</string>
+    <string name="party_waiting">等待房主切换视频…</string>
+    <string name="party_following">正在跟随 %s</string>
+    <string name="party_controller">你正在同步播放</string>
+    <string name="party_can_control">你可以控制，当前由 %s 同步</string>
+    <string name="party_source_missing">本机缺少房间所使用的片源</string>
+    <string name="party_source_not_shareable">本机片源地址无法共享，仍将继续创建房间</string>
+    <string name="party_source_import_failed">无法导入房主片源，本机不能播放房间内容</string>
+    <string name="party_source_not_shared">房主未共享可用的点播配置地址</string>
+    <string name="party_source_wrong_config">房主共享的配置中不包含当前片源</string>
+    <string name="party_source_download_failed">无法导入房主共享的点播配置</string>
+    <string name="party_control_denied">请先向房主申请播放控制权限</string>
+    <string name="party_config_saved">共同观影配置已保存</string>
+    <string name="party_invalid_config">请输入 HTTPS 服务器地址和昵称</string>
+    <string name="party_invalid_server">请输入有效的服务器地址（HTTPS，或可信局域网 HTTP）</string>
+    <string name="party_invalid_nickname">请输入昵称</string>
+    <string name="party_livekit_missing">服务器未配置 LiveKit，实时同步与语音不可用</string>
+    <string name="party_livekit_unreachable">无法连接实时服务（%1$s）：%2$s。请检查服务器的 LIVEKIT_URL，以及 7880/7881/UDP 50000-50100 端口是否对本机可达。</string>
+    <string name="party_transfer_control">移交播放控制</string>
+    <string name="party_reclaim_control">切换为本机同步</string>
+    <string name="party_grant_control">授予播放控制</string>
+    <string name="party_revoke_control">撤销播放控制</string>
+    <string name="party_mute_all">全体静音</string>
+    <string name="party_manage_member">选择成员</string>
+    <string name="party_block_mic">禁止开麦</string>
+    <string name="party_allow_mic">允许开麦</string>
+    <string name="party_kick">移出房间</string>
+    <string name="party_badge_host">[房主]</string>
+    <string name="party_badge_control">[可控制]</string>
+    <string name="party_badge_syncing">[同步中]</string>
+    <string name="party_badge_muted">[已禁麦]</string>
+    <string name="party_closed_playback_idle">房间已连续 30 分钟未播放，已自动关闭</string>
+    <string name="party_closed_host">房主已结束共同观影</string>
+    <string name="party_closed_generic">共同观影房间已关闭</string>
+    <string name="migration_export">导出到其他设备</string>
+    <string name="migration_import">导入设备数据</string>
+    <string name="migration_password_hint">迁移密码（至少 8 位）</string>
+    <string name="migration_password_message">请输入此迁移文件的加密密码。</string>
+    <string name="migration_password_short">密码至少需要 8 位</string>
+    <string name="migration_replace">覆盖所选分类（默认合并）</string>
+    <string name="migration_legacy_warning">这是未加密的旧版备份，请确认要导入的分类。</string>
+    <string name="migration_choose_file">选择保存位置</string>
+    <string name="migration_start_import">开始导入</string>
+    <string name="migration_select_one">请至少选择一个分类</string>
+    <string name="migration_export_success">加密迁移文件已创建</string>
+    <string name="migration_import_success">导入完成；已打开的页面仍使用旧设置时请重启应用。</string>
+    <string name="migration_share">分享文件</string>
+    <string name="migration_failed">迁移失败</string>
+
+    <string-array name="migration_categories">
+        <item>片源、直播源及配置</item>
+        <item>收藏</item>
+        <item>播放记录、进度和音轨选择</item>
+        <item>播放器、弹幕、主题和网络偏好</item>
+        <item>插件数据和网盘凭据</item>
+        <item>已登记的 WebView Cookie</item>
+        <item>一起看服务器、昵称和创建密钥</item>
+        <item>投屏和设备记录</item>
+        <item>其他未知插件偏好</item>
+    </string-array>
+
+    <string name="node_source_trust_title">运行远程 Node 源？</string>
+    <string name="node_source_trust_message">该源会下载并以 PickTV 应用权限运行远程更新的代码。请仅在信任其发布者时继续。</string>
+    <string name="node_source_runtime">Node 运行时</string>
+    <string name="node_source_status_detail">版本：%1$s\n状态：%2$s\n阶段：%3$s\n信息：%4$s</string>
+    <string name="node_source_status_ok">正常</string>
+    <string name="node_source_action_done">Node 运行时操作已完成</string>
+    <string name="ass_secondary_choose">选择副 ASS 字幕</string>
+    <string name="ass_secondary_adjust">调整副字幕</string>
+    <string name="ass_secondary_close">关闭副字幕</string>
+    <string name="ass_secondary_load_failed">无法加载副 ASS 字幕</string>
+    <string name="subtitle_search">搜索字幕</string>
+    <string name="subtitle_search_api_title">字幕搜索接口 Token</string>
+    <string name="subtitle_no_token">请先设置 assrt 字幕接口 Token</string>
+    <string name="subtitle_no_key">请先设置 %1$s 的密钥</string>
+    <string name="subtitle_source_no_key_needed">该来源无需密钥</string>
+    <string name="subtitle_opensubtitles_quota">OpenSubtitles 今日剩余下载次数：%1$d</string>
+    <string name="subtitle_apply_primary">设为主字幕</string>
+    <string name="subtitle_apply_secondary">设为副字幕</string>
+    <string name="subtitle_secondary_applied">已设为副字幕</string>
+    <string name="subtitle_secondary_cleared">已取消副字幕</string>
+    <string name="subtitle_secondary_unsupported">当前无法使用副字幕</string>
+    <string name="subtitle_apply_failed">无法应用该字幕</string>
+    <string name="subtitle_apply_start_first">请先开始播放</string>
+    <string name="subtitle_setting">字幕设置</string>
+    <string name="subtitle_section_appearance">样式</string>
+    <string name="subtitle_section_adjust">调节</string>
+    <string name="subtitle_section_offset">延时</string>
+    <string name="subtitle_section_advanced">高级</string>
+    <string name="subtitle_reset">重置</string>
+    <string name="subtitle_style_mode">样式</string>
+    <string name="subtitle_style_original">原样</string>
+    <string name="subtitle_style_system">系统</string>
+    <string name="subtitle_style_custom">自定义</string>
+    <string name="subtitle_system_setting">打开系统字幕设置</string>
+    <string name="subtitle_font">字体</string>
+    <string name="subtitle_font_default">默认</string>
+    <string name="subtitle_font_import">导入字体</string>
+    <string name="subtitle_font_import_failed">字体导入失败</string>
+    <string name="subtitle_size">字号</string>
+    <string name="subtitle_position">位置</string>
+    <string name="subtitle_offset">延时</string>
+    <string name="subtitle_text_color">文字颜色</string>
+    <string name="subtitle_text_opacity">文字不透明度</string>
+    <string name="subtitle_edge_type">描边</string>
+    <string name="subtitle_edge_none">无</string>
+    <string name="subtitle_edge_outline">描边</string>
+    <string name="subtitle_edge_shadow">阴影</string>
+    <string name="subtitle_edge_color">描边颜色</string>
+    <string name="subtitle_edge_opacity">描边不透明度</string>
+    <string name="subtitle_edge_width">描边宽度</string>
+    <string name="subtitle_shadow_strength">阴影强度</string>
+    <string name="subtitle_background_color">背景</string>
+    <string name="subtitle_background_opacity">背景不透明度</string>
+    <string name="subtitle_background_transparent">透明</string>
+    <string name="subtitle_background_dim">半透明</string>
+    <string name="subtitle_background_black">黑色</string>
+    <string name="subtitle_background_gray">灰色</string>
+    <string name="subtitle_secondary_embedded">内嵌轨自动副字幕</string>
+    <string name="subtitle_section_primary">主字幕</string>
+    <string name="subtitle_section_secondary">副字幕</string>
+    <string name="subtitle_secondary_delay">副字幕延时</string>
+    <string name="subtitle_color_gray">灰色</string>
+    <string name="subtitle_mark_primary">主</string>
+    <string name="subtitle_mark_secondary">副</string>
+    <string name="subtitle_summary">主：%1$s　副：%2$s</string>
+    <string name="subtitle_summary_off">关闭</string>
+    <string name="subtitle_primary_applied">已设为主字幕</string>
+    <string name="subtitle_media3_renderer">使用 media3 原生字幕渲染</string>
+    <string name="subtitle_media3_renderer_hint">关闭时由内置 libass 渲染 ASS/SSA（默认）；副字幕始终使用 libass。</string>
+    <string name="subtitle_secondary_enable">启用副字幕</string>
+    <string name="subtitle_secondary_position">副字幕位置</string>
+    <string name="subtitle_secondary_scale">副字幕大小</string>
+    <string name="subtitle_secondary_alpha">副字幕不透明度</string>
+    <string name="subtitle_color_white">白色</string>
+    <string name="subtitle_color_yellow">黄色</string>
+    <string name="subtitle_color_cyan">青色</string>
+    <string name="subtitle_color_green">绿色</string>
+    <string name="subtitle_color_orange">橙色</string>
+    <string name="subtitle_color_pink">粉色</string>
+    <string name="subtitle_color_red">红色</string>
+    <string name="subtitle_color_blue">蓝色</string>
+    <string-array name="node_source_actions">
+        <item>打开配置中心</item>
+        <item>检查更新</item>
+        <item>重启运行时</item>
+        <item>清除该源缓存</item>
+    </string-array>
+
+    <string name="local_node_title">本地 Node 服务</string>
+    <string name="local_node_empty">暂无本地 Node 项目</string>
+    <string name="local_node_add">添加</string>
+    <string name="local_node_sample">示例</string>
+    <string name="local_node_add_title">添加本地 Node 项目</string>
+    <string name="local_node_add_url">从网络地址</string>
+    <string name="local_node_add_file">从本机文件</string>
+    <string name="local_node_name_hint">名称（可选）</string>
+    <string name="local_node_url_hint">项目地址（.zip 或 .js 直链）</string>
+    <string name="local_node_url_required">请输入项目地址</string>
+    <string name="local_node_imported">本地 Node 项目已导入</string>
+    <string name="local_node_sample_created">示例服务已创建</string>
+    <string name="local_node_started">本地 Node 服务已启动</string>
+    <string name="local_node_stopped">本地 Node 服务已停止</string>
+    <string name="local_node_start">启动</string>
+    <string name="local_node_stop">停止</string>
+    <string name="local_node_open">打开网页</string>
+    <string name="local_node_logs">查看日志</string>
+    <string name="local_node_logs_title">日志 · %1$s</string>
+    <string name="local_node_log_empty">暂无日志</string>
+    <string name="local_node_delete">删除项目</string>
+    <string name="local_node_delete_confirm">删除项目 %1$s？项目文件会一并删除。</string>
+    <string name="local_node_stop_all">全部停止</string>
+    <string name="local_node_foreground_text">%1$d 个服务运行中</string>
+    <string name="local_node_item">%1$s · %2$s · 端口 %3$d</string>
+    <string name="local_node_item_no_port">%1$s · %2$s</string>
+    <string name="local_node_state_stopped">已停止</string>
+    <string name="local_node_state_starting">启动中</string>
+    <string name="local_node_state_running">运行中</string>
+    <string name="local_node_state_stopping">停止中</string>
+    <string name="local_node_state_failed">失败</string>
+    <string name="local_node_auto_start">启动应用时自动启动</string>
+    <string name="local_node_auto_start_off">取消自动启动</string>
+    <string name="local_node_auto_start_enabled">已开启启动应用时自动启动</string>
+    <string name="local_node_auto_start_disabled">已关闭启动应用时自动启动</string>
+    <string name="local_node_auto_badge">自动启动</string>
+    <string name="local_node_update">手动更新</string>
+    <string name="local_node_update_up_to_date">已是最新版本</string>
+    <string name="local_node_update_confirm">从 GitHub 更新 %1$s？最新提交：%2$s。更新会重启服务，并保留配置与依赖。</string>
+    <string name="local_node_update_confirm_unknown">无法连接 GitHub 检查 %1$s，仍要尝试更新吗？</string>
+    <string name="local_node_update_done">本地 Node 项目已更新</string>
+    <string name="local_node_update_done_commit">已更新到 %1$s</string>
+    <string name="local_node_update_failed">更新失败：%1$s</string>
+
+    <!-- Offline download -->
+    <string name="offline_notification_channel">离线缓存</string>
+    <string name="offline_notification_channel_desc">离线缓存的下载进度</string>
+    <string name="offline_notification_title">正在缓存剧集</string>
+
+    <!-- Offline library -->
+    <string name="offline_title">离线缓存</string>
+    <string name="offline_entry">离线缓存</string>
+    <string name="play_offline">缓存</string>
+    <string name="offline_empty">还没有离线视频</string>
+    <string name="offline_usage">已用 %1$s</string>
+    <string name="offline_state_waiting">等待中</string>
+    <string name="offline_state_downloading">下载中 %1$d%%</string>
+    <string name="offline_state_paused">已暂停 %1$d%%</string>
+    <string name="offline_state_completed">已完成 %1$d MB</string>
+    <string name="offline_state_failed">下载失败</string>
+    <string name="offline_action_play">播放</string>
+    <string name="offline_action_pause">暂停</string>
+    <string name="offline_action_resume">继续</string>
+    <string name="offline_action_continue">继续播放</string>
+    <string name="offline_continue_empty">暂无可播放的缓存剧集</string>
+    <string name="offline_action_delete">删除</string>
+    <string name="offline_delete_title">删除缓存</string>
+    <string name="offline_delete_message">确定删除「%1$s」？</string>
+    <string name="offline_cache_hint">共 %1$d 集，请选择要缓存的范围</string>
+    <string name="offline_cache_current">缓存本集</string>
+    <string name="offline_cache_all">缓存整部</string>
+    <string name="offline_cache_range">缓存所选范围</string>
+    <string name="offline_range_from">起始集</string>
+    <string name="offline_range_to">结束集</string>
+
+    <string name="offline_group_summary">共 %1$d 集 · 已完成 %2$d 集</string>
+    <string name="offline_cache_result">已加入 %1$d 集，跳过 %2$d 集</string>
+    <string name="offline_danmaku_batch">下载弹幕</string>
+    <string name="offline_action_danmaku">弹幕</string>
+    <string name="offline_danmaku_running">弹幕下载中…</string>
+    <string name="offline_danmaku_busy">弹幕正在下载中</string>
+    <string name="offline_danmaku_none">离线视频都已有弹幕</string>
+    <string name="offline_danmaku_progress">弹幕 %1$d/%2$d</string>
+    <string name="offline_danmaku_result">已为 %1$d/%2$d 个视频下载弹幕</string>
+    <string name="danmaku_default_set">已设为该剧默认弹幕源</string>
+    <string name="danmaku_default_cleared">已取消默认弹幕源</string>
+    <string name="danmaku_reference_set">已设为该剧默认弹幕源，并修正集数：本剧第 %1$d 集对应弹幕第 %2$d 集</string>
+    <string name="danmaku_reference_same">已设为该剧默认弹幕源（集数一致，无需修正）</string>
+    <string name="danmaku_reference_unavailable">已设为该剧默认弹幕源（当前集数无法识别，未修正集数）</string>
+    <string name="danmaku_reference_cleared">已取消该剧的默认弹幕源和集数修正</string>
+
+    <!-- 播放指令 -->
+    <string name="command_title">指令</string>
+    <string name="command_hint">播放指令（例如 seek +90）</string>
+    <string name="command_run">执行</string>
+    <string name="command_save">存成按钮</string>
+    <string name="command_supported">可用 seek、pause、speed、volume、loop-file、sub-delay、audio-delay。例如 seek +90、seek 50 absolute-percent、cycle pause、set speed 1.5、add volume -10</string>
+    <string name="command_saved">已保存为指令按钮</string>
+    <string name="command_empty">请输入指令</string>
+    <string name="command_unavailable">当前播放无法执行此指令</string>
+    <string name="command_unsupported">不支持的指令，请检查写法</string>
+    <string name="command_delete">删除指令</string>
+    <string name="audio_info_source">音源：%1$s · %2$s · %3$s</string>
+    <string name="audio_info_output">输出：%1$s · %2$s</string>
+    <string name="audio_info_output_unknown">未知输出</string>
+    <string name="audio_info_grade_hi_res">Hi-Res 无损</string>
+    <string name="audio_info_grade_lossless">无损</string>
+    <string name="audio_info_grade_compressed">已压缩</string>
+    <string name="audio_info_grade_unknown">未知</string>
+    <string name="audio_info_note_compressed">音源本身已是有损压缩，蓝牙编码码率再高也补不回细节</string>
+    <string name="audio_info_note_link_high">通路可达 96 kHz 以上，LHDC 5.0 / LDAC 类编码能完整承载；具体用的是哪个编码 App 读不到</string>
+    <string name="audio_info_note_link_low">通路上限 %1$s，高码率编码无法发挥</string>
+    <string name="video_info_source">画面：%1$s</string>
+    <string name="video_info_output">输出：%1$s</string>
+    <string name="video_info_output_unknown">尚未获取</string>
+    <string name="video_info_native">%1$s（未缩放）</string>
+    <string name="video_info_scaled">%1$s（已缩放）</string>
+    <string name="video_info_bitrate_estimate">估算码率：约 %1$s（体积 ÷ 时长）</string>
+    <string name="video_info_display">屏幕：%1$s</string>
+    <string name="video_info_display_sdr">不支持 HDR</string>
+    <string name="video_info_display_active">HDR 已启用</string>
+</resources>

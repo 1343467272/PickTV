@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0f1c">
+  <title>PickTV · TV 模式</title>
+  <script>
+    // 首屏防闪烁：提前根据保存的主题偏好（镜像在 localStorage）应用 data-theme
+    (function () {
+      try {
+        var pref = localStorage.getItem('picktv.theme') || 'system';
+        var light = pref === 'light' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+        var root = document.documentElement;
+        root.dataset.theme = light ? 'light' : 'dark';
+        root.style.colorScheme = light ? 'light' : 'dark';
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1a2e'/%3E%3Cpath d='M25 18l24 14-24 14z' fill='%2338c7ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tv.css">
+</head>
+<body class="tv-mode">
+  <div id="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/vod" aria-label="PickTV WebUI">
+        <span class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text"><strong>PickTV</strong><small>TV</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="主导航"></nav>
+      <div class="sidebar-foot">
+        <button class="source-chip" id="source-chip" type="button" title="视频源状态"></button>
+        <div class="conn-indicator" id="conn-indicator"></div>
+      </div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn topbar-back" id="btn-back" type="button" title="返回" aria-label="返回"></button>
+          <span class="topbar-brand" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+          </span>
+          <div class="topbar-title" id="topbar-title">点播</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn ghost small topbar-btn" id="btn-direct" type="button" title="打开视频直链或本地文件"></button>
+          <button class="btn ghost small topbar-btn" id="btn-config-center" type="button" title="打开点播源配置中心"></button>
+          <button class="btn ghost small topbar-btn" id="btn-party-chip" type="button" title="一起看"></button>
+          <button class="btn ghost small topbar-btn" id="tv-remote-help" type="button" title="手机遥控">📱 遥控</button>
+          <button class="icon-btn" id="btn-theme" type="button" title="界面主题"></button>
+          <button class="icon-btn" id="btn-refresh" type="button" title="刷新当前页面"></button>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+    <div id="playerbar" class="playerbar hidden"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <div id="modal-root"></div>
+  </div>
+  <noscript><div class="noscript">PickTV WebUI 需要启用 JavaScript。</div></noscript>
+  <!-- 与普通模式共用同一套 app.js（同一套接口、状态、所有页面与弹窗）；tv.js 只叠加 TV 焦点/遥控交互 -->
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+package com.fongmi.android.tv.ui.adapter;
+
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.fongmi.android.tv.databinding.AdapterDohBinding;
+import com.fongmi.android.tv.setting.DnsSetting;
+
+import java.util.List;
+
+public class DohAdapter extends RecyclerView.Adapter<DohAdapter.ViewHolder> {
+
+    private final OnClickListener listener;
+    private final List<DnsSetting.Entry> mItems;
+    private int select;
+
+    public DohAdapter(List<DnsSetting.Entry> items, OnClickListener listener) {
+        this.mItems = items;
+        this.listener = listener;
+    }
+
+    public interface OnClickListener {
+
+        void onItemClick(DnsSetting.Entry item);
+    }
+
+    public void setSelect(int select) {
+        this.select = select;
+    }
+
+    public int getSelect() {
+        return select;
+    }
+
+    @Override
+    public int getItemCount() {
+        return mItems.size();
+    }
+
+    @NonNull
+    @Override
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        return new ViewHolder(AdapterDohBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        DnsSetting.Entry item = mItems.get(position);
+        holder.binding.text.setText(item.name());
+        holder.binding.text.setSelected(select == position);
+        holder.binding.text.setOnClickListener(v -> listener.onItemClick(item));
+    }
+
+    public class ViewHolder extends RecyclerView.ViewHolder {
+
+        private final AdapterDohBinding binding;
+
+        public ViewHolder(@NonNull AdapterDohBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+    }
+}

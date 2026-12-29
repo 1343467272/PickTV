@@ -1,0 +1,42 @@
+<Application
+    x:Class="PickTV.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:PickTV.WinUI.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 值转换器 -->
+            <converters:NullToCollapsedConverter x:Key="NullToCollapsedConverter"/>
+            <converters:StringToImageSourceConverter x:Key="StringToImageSourceConverter"/>
+            <converters:StringToBoolConverter x:Key="StringToBoolConverter"/>
+            <converters:SkeletonTypeToVisibilityConverter x:Key="SkeletonTypeToVisibilityConverter"/>
+            <converters:ZeroToVisibleConverter x:Key="ZeroToVisibleConverter"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+            <converters:FavoriteIconConverter x:Key="FavoriteIconConverter"/>
+            <converters:FavoriteTextConverter x:Key="FavoriteTextConverter"/>
+            <converters:CountToBoolConverter x:Key="CountToBoolConverter"/>
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+            <converters:InverseNullToVisibilityConverter x:Key="InverseNullToVisibilityConverter"/>
+            <converters:ZeroToVisibilityConverter x:Key="ZeroToVisibilityConverter"/>
+            <converters:FileTypeToGlyphConverter x:Key="FileTypeToGlyphConverter"/>
+            <converters:FileSizeConverter x:Key="FileSizeConverter"/>
+            <converters:CardSubtitleVisibilityConverter x:Key="CardSubtitleVisibilityConverter"/>
+            <converters:CardBadgeVisibilityConverter x:Key="CardBadgeVisibilityConverter"/>
+
+            <!-- 主题色 -->
+            <Color x:Key="PrimaryColor">#2B7A78</Color>
+            <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+
+            <!-- 背景色 -->
+            <Color x:Key="BackgroundColor">#111314</Color>
+            <Color x:Key="SurfaceColor">#181A1B</Color>
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+            <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

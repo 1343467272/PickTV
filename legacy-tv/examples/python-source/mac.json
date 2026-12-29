@@ -1,0 +1,38 @@
+{
+  "sites": [
+    {
+      "key": "mac_guangsu",
+      "name": "🐍 苹果CMS·光速",
+      "type": 3,
+      "api": "file:///sdcard/legacy-python/mac_spider.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 0,
+      "ext": "{\"api\":\"https://api.guangsuapi.com/api.php/provide/vod/\",\"name\":\"苹果CMS·光速\",\"play_header\":{\"Referer\":\"https://api.guangsuapi.com/\"}}"
+    },
+    {
+      "key": "mac_lziapi",
+      "name": "🐍 苹果CMS·量子",
+      "type": 3,
+      "api": "file:///sdcard/legacy-python/mac_spider.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 0,
+      "ext": "{\"api\":\"https://cj.lziapi.com/api.php/provide/vod/\",\"name\":\"苹果CMS·量子\",\"play_header\":{\"Referer\":\"https://cj.lziapi.com/\"}}"
+    },
+    {
+      "key": "mac_dyttzy",
+      "name": "🐍 苹果CMS·电影天堂",
+      "type": 3,
+      "api": "file:///sdcard/legacy-python/mac_spider.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 0,
+      "ext": "{\"api\":\"https://caiji.dyttzyapi.com/api.php/provide/vod/\",\"name\":\"苹果CMS·电影天堂\",\"play_header\":{\"Referer\":\"https://caiji.dyttzyapi.com/\"}}"
+    }
+  ],
+  "lives": []
+}

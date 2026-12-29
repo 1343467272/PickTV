@@ -1,0 +1,16 @@
+{
+  "name": "picktv-watchparty-node",
+  "version": "1.0.0",
+  "description": "一起看（watchparty）Node.js 服务端 —— 与 picktv watchparty-server 协议兼容，并适配本机 PeekPro 播放",
+  "type": "commonjs",
+  "main": "index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "serve": "node index.js serve",
+    "import": "node import/import-to-peekpro.js",
+    "lua": "node import/import-to-peekpro.js --lua-only",
+    "test": "node --test --test-force-exit"
+  },
+  "license": "MIT",
+  "private": true
+}

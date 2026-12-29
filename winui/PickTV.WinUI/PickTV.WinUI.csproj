@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>PickTV.WinUI</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <PublishProfile>win-$(Platform).pubxml</PublishProfile>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 版本号与安卓版保持一致（发布前同步提升） -->
+    <Version>5.5.27</Version>
+    <AssemblyVersion>5.5.27.0</AssemblyVersion>
+    <FileVersion>5.5.27.0</FileVersion>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <GenerateTemporaryStoreCertificate>false</GenerateTemporaryStoreCertificate>
+    <AppxPackage>false</AppxPackage>
+    <AppxBundle>Never</AppxBundle>
+    <!-- 应用图标：与安卓版同源（app/src/main/ic_launcher-playstore.png 生成） -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- mpv-Yaozhi 源目录：默认用内置（vendored）副本 winui\third_party\mpv-Yaozhi，
+         由 winui\vendor-mpv-yaozhi.ps1 一次性生成；也可用 -p:MpvSourcePath=... 覆盖。 -->
+    <MpvSourcePath Condition="'$(MpvSourcePath)' == ''">$(MSBuildProjectDirectory)\..\third_party\mpv-Yaozhi</MpvSourcePath>
+  </PropertyGroup>
+
+  <Target Name="CopyMpvFiles" AfterTargets="Build">
+    <Message Text="正在集成 mpv-Yaozhi 到 $(TargetDir)..." Importance="high" />
+    <!-- 必须显式传入绝对输出目录：Exec 的工作目录是项目目录，脚本内的相对路径会复制到嵌套目录 -->
+    <!-- 注意 $(TargetDir) 以反斜杠结尾；直接用引号包住会让 \" 转义收尾引号，故追加 "." 消除结尾反斜杠 -->
+    <!-- 不用 IgnoreExitCode：找不到 mpv-Yaozhi 时必须让构建失败，而不是产出没有播放器的半成品 -->
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\integrate-mpv.ps1&quot; -OutputPath &quot;$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(TargetDir)')).&quot; -SourcePath &quot;$(MpvSourcePath)&quot;" />
+  </Target>
+
+  <!-- WinUI 3 未打包应用 dotnet publish 不会自动带上应用自身的 <App>.pri，
+       缺了它启动时 MainWindow.xaml 解析失败（XamlParseException: XAML parsing failed）。显式补拷。 -->
+  <Target Name="CopyPriToPublish" AfterTargets="Publish">
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pri" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" Condition="Exists('$(TargetDir)$(TargetName).pri')" />
+  </Target>
+
+  <!-- 发布（dotnet publish / 发布配置）时同样带上 mpv，安装本项目不再需要另装 mpv-Yaozhi -->
+  <Target Name="CopyMpvFilesOnPublish" AfterTargets="Publish">
+    <Message Text="正在集成 mpv-Yaozhi 到 $(PublishDir)..." Importance="high" />
+    <!-- $(PublishDir) 在某些情况下是相对路径（bin\x64\Release\...\publish\），必须用 NormalizePath 转成绝对路径 -->
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\integrate-mpv.ps1&quot; -OutputPath &quot;$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(PublishDir)')).&quot; -SourcePath &quot;$(MpvSourcePath)&quot;" />
+  </Target>
+
+  <ItemGroup>
+    <Content Include="Assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.251106002" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7175" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="CommunityToolkit.WinUI" Version="7.1.2" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3179.45" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PickTV.Core\PickTV.Core.csproj" />
+    <ProjectReference Include="..\PickTV.Player\PickTV.Player.csproj" />
+    <ProjectReference Include="..\PickTV.Network\PickTV.Network.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+</Project>

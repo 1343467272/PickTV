@@ -1,0 +1,81 @@
+name: picktv-watchparty-sakurafrp
+
+services:
+  livekit:
+    image: "${LIVEKIT_IMAGE:-docker.m.daocloud.io/livekit/livekit-server:v1.9.6}"
+    command: ["--node-ip", "${SAKURA_NODE_IP:?set SAKURA_NODE_IP in .env.sakurafrp}"]
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        bind_addresses:
+          - "127.0.0.1"
+        rtc:
+          tcp_port: ${SAKURA_RTC_TCP_PORT:?set SAKURA_RTC_TCP_PORT in .env.sakurafrp}
+          udp_port: ${SAKURA_RTC_UDP_PORT:?set SAKURA_RTC_UDP_PORT in .env.sakurafrp}
+          use_external_ip: false
+        turn:
+          enabled: false
+        room:
+          empty_timeout: 600
+          max_participants: 50
+        logging:
+          level: info
+          json: true
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+  watchparty:
+    image: "${WATCHPARTY_IMAGE:-picktv-watchparty-server:release-amd64}"
+    pull_policy: never
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - livekit
+    environment:
+      LISTEN_ADDR: 127.0.0.1:8080
+      PUBLIC_URL: "https://${SAKURA_PUBLIC_HOST:?set SAKURA_PUBLIC_HOST in .env.sakurafrp}:${SAKURA_WEB_PORT:?set SAKURA_WEB_PORT in .env.sakurafrp}"
+      LIVEKIT_URL: "wss://${SAKURA_PUBLIC_HOST}:${SAKURA_WEB_PORT}"
+      LIVEKIT_API_URL: http://127.0.0.1:7880
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET}"
+      CREATE_KEY: "${CREATE_KEY}"
+      SESSION_SECRET: "${SESSION_SECRET}"
+      DATABASE_PATH: /data/watchparty.db
+    volumes:
+      - watchparty-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+  gateway:
+    image: "${CADDY_IMAGE:-docker.m.daocloud.io/caddy:2.10.2-alpine}"
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - livekit
+      - watchparty
+    volumes:
+      - ./deploy/Caddyfile.sakurafrp:/etc/caddy/Caddyfile:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:18080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+volumes:
+  watchparty-data:

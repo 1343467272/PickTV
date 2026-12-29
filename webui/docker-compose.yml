@@ -1,0 +1,40 @@
+services:
+  picktv-webui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: picktv-webui:1.0.0
+    container_name: picktv-webui
+    restart: unless-stopped
+    environment:
+      PICKTV_WEBUI_PLAYBACK: browser
+      PICKTV_WEBUI_HOST: 0.0.0.0
+      PICKTV_WEBUI_PORT: 8095
+      PICKTV_WEBUI_DATA: /data
+      # 服务端按需转码：auto 优先 VAAPI（N100 等 Intel 核显），设备不可用/失败自动回退 CPU。
+      PICKTV_TRANSCODE_HWACCEL: auto
+      PICKTV_TRANSCODE_VAAPI_DEVICE: /dev/dri/renderD128
+      # 可选调优：分片秒数、预取片数、内存缓存上限（MB）、并发 ffmpeg 数。
+      # PICKTV_TRANSCODE_SEGMENT_SEC: "4"
+      # PICKTV_TRANSCODE_PREFETCH: "4"
+      # PICKTV_TRANSCODE_CACHE_MB: "192"
+      # PICKTV_TRANSCODE_CONCURRENCY: "3"
+      # 浏览器模式默认禁止播放服务端任意本地文件。启用下方 /media 挂载后取消注释；
+      # 多个目录用 ":" 分隔，WebUI 的“打开链接 / 本地文件”里填写容器内路径（如 /media/movie.mp4）。
+      # PICKTV_WEBUI_MEDIA_DIRS: /media
+    # 映射 GPU 渲染节点并加入宿主机 render 组（群晖/部分 NAS 为 105；用 `getent group render` 查询）。
+    # 没有 /dev/dri 的机器请删除 devices 与 group_add，服务端会自动使用 CPU 转码。
+    devices:
+      - "${PICKTV_WEBUI_DRI_DEVICE:-/dev/dri}:/dev/dri"
+    group_add:
+      - "${PICKTV_WEBUI_RENDER_GID:-105}"
+    ports:
+      # 宿主机端口可用 PICKTV_WEBUI_HOST_PORT 覆盖，例如 8096。
+      - "${PICKTV_WEBUI_LISTEN:-0.0.0.0}:${PICKTV_WEBUI_HOST_PORT:-8095}:8095"
+    volumes:
+      - picktv-webui-data:/data
+      # 如需播放宿主机媒体，挂载媒体目录并取消上方 PICKTV_WEBUI_MEDIA_DIRS 的注释：
+      # - ./media:/media:ro
+
+volumes:
+  picktv-webui-data:

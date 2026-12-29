@@ -1,0 +1,122 @@
+{
+  "forcetech-release.aar": {
+    "bytes": 2733162,
+    "class_set_sha256": "232f88daae94ef183a9d72a737d87f3e9cca1d78a17ac3ecc14e8022b4c2c16b",
+    "classes": 8,
+    "jni": [
+      "jni/armeabi-v7a/libmitv.so",
+      "jni/armeabi-v7a/libp2p.so",
+      "jni/armeabi-v7a/libp3p.so"
+    ]
+  },
+  "jianpian-release.aar": {
+    "bytes": 2770921,
+    "class_set_sha256": "8eb58dbc77aafae18fab59552f308dd8260e658b632ea4c7bacfdecbe0c73528",
+    "classes": 1,
+    "jni": [
+      "jni/arm64-v8a/libjpa.so",
+      "jni/armeabi-v7a/libjpa.so"
+    ]
+  },
+  "lib-common-release.aar": {
+    "bytes": 665087,
+    "class_set_sha256": "7c0f115090165e9cd068f93af773b56a76dad1721451ef4357e95e631f9995d3",
+    "classes": 390,
+    "jni": []
+  },
+  "lib-container-release.aar": {
+    "bytes": 67883,
+    "class_set_sha256": "4a14812be249f76ea0a92c6efa5fa0cbc751f73974ae57c46ae97a7f0f2ce8a8",
+    "classes": 43,
+    "jni": []
+  },
+  "lib-database-release.aar": {
+    "bytes": 7210,
+    "class_set_sha256": "2a86c4b2725716fbed5dcc111d3922893cfe3769f2cd9ed6f2d6c319fcdfa780",
+    "classes": 7,
+    "jni": []
+  },
+  "lib-datasource-okhttp-release.aar": {
+    "bytes": 9853,
+    "class_set_sha256": "5647319c8ce403e556a17030fbf82568b764117aa596f99ad41323f07a56def0",
+    "classes": 4,
+    "jni": []
+  },
+  "lib-datasource-release.aar": {
+    "bytes": 182238,
+    "class_set_sha256": "b801e63bc25df6c0f9bcbc9eb7db5c200dbf556281ed03ec4ebc679a53d80adb",
+    "classes": 112,
+    "jni": []
+  },
+  "lib-decoder-release.aar": {
+    "bytes": 19805,
+    "class_set_sha256": "aaa93ce2829f70ce4b01fe82c106c9cdcc27f94d05a6fcb28914d394db5f6938",
+    "classes": 19,
+    "jni": []
+  },
+  "lib-exoplayer-dash-release.aar": {
+    "bytes": 149918,
+    "class_set_sha256": "1ff5636de425511ee67607a1706ca1fec5353838089ac27ef1ad9e5aab8c7afe",
+    "classes": 60,
+    "jni": []
+  },
+  "lib-exoplayer-hls-release.aar": {
+    "bytes": 272349,
+    "class_set_sha256": "91d595cf640c2ddb5409a93b7da8d1d0cad9b4d5e7ccccfbf1e7a1e4677a8ade",
+    "classes": 112,
+    "jni": []
+  },
+  "lib-exoplayer-release.aar": {
+    "bytes": 1789930,
+    "class_set_sha256": "752533407302a1032c065d5307a8166f3c2b6ccb3539757ac2484ba45607cceb",
+    "classes": 937,
+    "jni": []
+  },
+  "lib-exoplayer-rtsp-release.aar": {
+    "bytes": 165203,
+    "class_set_sha256": "bdaf61e2d2d6c603baac13afee4eeb539bbccb7cfd75d929160452d44ad4e16c",
+    "classes": 94,
+    "jni": []
+  },
+  "lib-extractor-release.aar": {
+    "bytes": 1099270,
+    "class_set_sha256": "b2a00733e8cf08e96540504a78fad1e0c8d493c806c5d648a9ed98550bb08023",
+    "classes": 569,
+    "jni": []
+  },
+  "lib-session-release.aar": {
+    "bytes": 955191,
+    "class_set_sha256": "35e4d281a9e40f8f291ad0541c08cfee5a6f42eb2f2af77f71330789104dfc06",
+    "classes": 367,
+    "jni": []
+  },
+  "lib-ui-danmaku-release.aar": {
+    "bytes": 116597,
+    "class_set_sha256": "e62a0689eb6dc23f524da7d8847d519a7e02d087ab0e950dfb41aa591540f00b",
+    "classes": 58,
+    "jni": []
+  },
+  "lib-ui-release.aar": {
+    "bytes": 369169,
+    "class_set_sha256": "3850f67b68ad3e20001d843c22d6fe719a73fb6d95d43f0667a97f0e2c56ff64",
+    "classes": 96,
+    "jni": []
+  },
+  "thunder-release.aar": {
+    "bytes": 4531591,
+    "class_set_sha256": "d6430c73fd71d226d2b3a16a154bd057165896eec1f614a559fc8f4cdd67197c",
+    "classes": 25,
+    "jni": [
+      "jni/arm64-v8a/libxl_stat.so",
+      "jni/arm64-v8a/libxl_thunder_sdk.so",
+      "jni/armeabi-v7a/libxl_stat.so",
+      "jni/armeabi-v7a/libxl_thunder_sdk.so"
+    ]
+  },
+  "tvbus-release.aar": {
+    "bytes": 17368,
+    "class_set_sha256": "86929eec7ff892998caaf623bb48eed1a40259f49fd79472e69cb383d741ae7b",
+    "classes": 2,
+    "jni": []
+  }
+}

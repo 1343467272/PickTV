@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=PickTV WebUI
+Name[zh_CN]=PickTV 网页版
+Comment=Linux 原生 mpv 播放的影视点播客户端（WebUI，含独立桌面窗口）
+Comment[zh_CN]=Linux 原生 mpv 播放的影视点播客户端（WebUI，含独立桌面窗口）
+Exec=/usr/bin/picktv-webui --open --exit-on-window-close --port 8095
+Icon=picktv-webui
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=video;player;danmaku;点播;弹幕;
+StartupNotify=false
+StartupWMClass=picktv-webui

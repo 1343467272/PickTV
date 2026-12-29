@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tray front-end for the Go transcode service: lives next to transcode-server.exe and only
+       starts/stops it, so it needs nothing but the Windows Desktop runtime. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PickTV.TranscodeTray</AssemblyName>
+    <RootNamespace>PickTV.TranscodeTray</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>5.5.22</Version>
+    <Product>PickTV Transcode Tray</Product>
+  </PropertyGroup>
+
+</Project>

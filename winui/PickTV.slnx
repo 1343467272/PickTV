@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="PickTV.Core/PickTV.Core.csproj" />
+  <Project Path="PickTV.Network/PickTV.Network.csproj" />
+  <Project Path="PickTV.Player/PickTV.Player.csproj" />
+  <Project Path="PickTV.Test/PickTV.Test.csproj" />
+  <Project Path="PickTV.WinUI/PickTV.WinUI.csproj" />
+</Solution>

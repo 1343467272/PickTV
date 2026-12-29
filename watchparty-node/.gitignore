@@ -1,0 +1,8 @@
+node_modules/
+data/
+*.log
+server.pid
+.DS_Store
+# PeekPro Node.js 项目管理运行时会投放到项目目录的监视文件
+peekpro-port-observer.cjs
+server_ports.json

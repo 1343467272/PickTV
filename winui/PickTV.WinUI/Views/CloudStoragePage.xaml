@@ -1,0 +1,190 @@
+<Page
+    x:Class="PickTV.WinUI.Views.CloudStoragePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PickTV.WinUI.ViewModels"
+    xmlns:services="using:PickTV.Core.Services"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部工具栏 -->
+        <Grid Grid.Row="0" Padding="16" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                <Button
+                    Command="{x:Bind ViewModel.GoBackCommand}"
+                    IsEnabled="{x:Bind ViewModel.PathHistory.Count, Mode=OneWay, Converter={StaticResource CountToBoolConverter}}"
+                    ToolTipService.ToolTip="返回上级">
+                    <SymbolIcon Symbol="Back"/>
+                </Button>
+
+                <Button
+                    Command="{x:Bind ViewModel.RefreshCommand}"
+                    ToolTipService.ToolTip="刷新">
+                    <SymbolIcon Symbol="Refresh"/>
+                </Button>
+
+                <ComboBox
+                    ItemsSource="{x:Bind ViewModel.Accounts}"
+                    SelectedItem="{x:Bind ViewModel.SelectedAccount, Mode=TwoWay}"
+                    MinWidth="150"
+                    PlaceholderText="选择网盘账户">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="services:CloudStorageAccount">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon
+                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    Glyph="&#xE753;"
+                                    FontSize="16"/>
+                                <TextBlock Text="{x:Bind Name}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock
+                    Text="{x:Bind ViewModel.CurrentPath, Mode=OneWay}"
+                    VerticalAlignment="Center"
+                    Margin="12,0,0,0"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </StackPanel>
+
+            <AutoSuggestBox
+                Grid.Column="1"
+                Text="{x:Bind ViewModel.SearchKeyword, Mode=TwoWay}"
+                PlaceholderText="搜索视频文件..."
+                QueryIcon="Find"
+                QuerySubmitted="OnSearchSubmitted"
+                Margin="16,0"/>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button Content="添加账户" Click="OnAddAccountClick">
+                    <Button.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem Text="阿里云盘" Click="OnAddAliDriveClick"/>
+                            <MenuFlyoutItem Text="115网盘" Click="OnAddPan115Click"/>
+                            <MenuFlyoutItem Text="百度网盘" Click="OnAddBaiduNetdiskClick"/>
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- 文件列表 -->
+        <Grid Grid.Row="1">
+            <!-- 加载指示器 -->
+            <ProgressRing
+                IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}"
+                Width="50"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
+
+            <!-- 文件网格视图 -->
+            <GridView
+                ItemsSource="{x:Bind ViewModel.Files}"
+                SelectedItem="{x:Bind ViewModel.SelectedFile, Mode=TwoWay}"
+                IsItemClickEnabled="True"
+                ItemClick="OnFileClick"
+                Padding="16"
+                Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="services:CloudFile">
+                        <Grid Width="160" Height="200" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="120"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 缩略图 -->
+                            <Grid Grid.Row="0" Background="{ThemeResource LayerFillColorDefaultBrush}">
+                                <Image
+                                    Source="{x:Bind ThumbnailUrl, Mode=OneWay}"
+                                    Stretch="UniformToFill"
+                                    Visibility="{x:Bind ThumbnailUrl, Mode=OneWay, Converter={StaticResource NullToVisibilityConverter}}"/>
+
+                                <FontIcon
+                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    Glyph="{x:Bind IsDirectory, Mode=OneWay, Converter={StaticResource FileTypeToGlyphConverter}}"
+                                    FontSize="48"
+                                    Foreground="{ThemeResource AccentFillColorDefaultBrush}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Visibility="{x:Bind ThumbnailUrl, Mode=OneWay, Converter={StaticResource InverseNullToVisibilityConverter}}"/>
+                            </Grid>
+
+                            <!-- 文件信息 -->
+                            <StackPanel Grid.Row="1" Padding="8" Spacing="4">
+                                <TextBlock
+                                    Text="{x:Bind Name}"
+                                    FontWeight="SemiBold"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="2"/>
+
+                                <TextBlock
+                                    Text="{x:Bind Size, Converter={StaticResource FileSizeConverter}}"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Visibility="{x:Bind IsDirectory, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                            </StackPanel>
+
+                            <!-- 右键菜单 -->
+                            <Grid.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem
+                                        Text="播放"
+                                        Icon="Play"
+                                        Click="OnPlayClick"
+                                        Visibility="{x:Bind IsDirectory, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                    <MenuFlyoutItem
+                                        Text="选择清晰度"
+                                        Click="OnSelectQualityClick"
+                                        Visibility="{x:Bind IsDirectory, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                    <MenuFlyoutItem
+                                        Text="打开文件夹"
+                                        Icon="Folder"
+                                        Click="OnOpenFolderClick"
+                                        Visibility="{x:Bind IsDirectory, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </MenuFlyout>
+                            </Grid.ContextFlyout>
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+
+            <!-- 空状态 -->
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="16"
+                Visibility="{x:Bind ViewModel.Files.Count, Mode=OneWay, Converter={StaticResource ZeroToVisibilityConverter}}">
+                <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
+                    Glyph="&#xE753;"
+                    FontSize="64"
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+                <TextBlock
+                    Text="暂无文件"
+                    FontSize="18"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <TextBlock
+                    Text="请添加网盘账户或搜索文件"
+                    FontSize="14"
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

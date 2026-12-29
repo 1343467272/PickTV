@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PickTV.WinUI.Views.CategoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:PickTV.Core.Models"
+    mc:Ignorable="d"
+    x:Name="CategoryPageRoot">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header with Site Selection -->
+        <Grid Grid.Row="0" Padding="20,10" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="分类浏览"
+                          Style="{StaticResource TitleTextBlockStyle}"
+                          VerticalAlignment="Center"/>
+
+                <ComboBox x:Name="SiteCombo"
+                         AutomationProperties.AutomationId="CategorySiteCombo"
+                         ItemsSource="{x:Bind ViewModel.Sites, Mode=OneWay}"
+                         SelectedItem="{x:Bind ViewModel.SelectedSite, Mode=TwoWay}"
+                         DisplayMemberPath="Name"
+                         MinWidth="200"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                   Command="{x:Bind ViewModel.RefreshCommand}"
+                   ToolTipService.ToolTip="刷新">
+                <FontIcon Glyph="&#xE72C;"/>
+            </Button>
+        </Grid>
+
+        <!-- Category Tabs -->
+        <ListView Grid.Row="1"
+                  x:Name="CategoryList"
+                  AutomationProperties.AutomationId="CategoryList"
+                  ItemsSource="{x:Bind ViewModel.Categories, Mode=OneWay}"
+                  SelectedItem="{x:Bind ViewModel.SelectedCategory, Mode=TwoWay}"
+                  SelectionMode="Single"
+                  Padding="20,10"
+                  ScrollViewer.HorizontalScrollMode="Enabled"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  ScrollViewer.VerticalScrollMode="Disabled"
+                  ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                  Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="10"/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:VodCategory">
+                    <TextBlock Text="{x:Bind Name}"
+                              Style="{StaticResource BodyTextBlockStyle}"
+                              Margin="8,2"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Category Filters (generated in code-behind) -->
+        <StackPanel Grid.Row="2"
+                    x:Name="FilterPanel"
+                    Orientation="Horizontal"
+                    Spacing="12"
+                    Padding="20,0,20,8"/>
+
+        <!-- Drill-down breadcrumb (generated in code-behind) -->
+        <StackPanel Grid.Row="3"
+                    x:Name="BreadcrumbBar"
+                    AutomationProperties.AutomationId="CategoryBreadcrumb"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Padding="20,0,20,8"
+                    VerticalAlignment="Center"/>
+
+        <!-- Content Area -->
+        <Grid Grid.Row="4">
+            <!-- Loading -->
+            <ProgressRing IsActive="{x:Bind ViewModel.IsLoadingVods, Mode=OneWay}"
+                         Width="50"
+                         Height="50"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Visibility="{x:Bind ViewModel.IsLoadingVods, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+            <!-- Error Message -->
+            <StackPanel HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Spacing="10"
+                       Visibility="{x:Bind ViewModel.ErrorMessage, Mode=OneWay, Converter={StaticResource NullToCollapsedConverter}}">
+                <FontIcon Glyph="&#xE783;"
+                         FontSize="48"
+                         Foreground="{ThemeResource SystemErrorTextColor}"/>
+                <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+                          Style="{StaticResource SubtitleTextBlockStyle}"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                          TextWrapping="Wrap"
+                          TextAlignment="Center"/>
+                <Button Content="重试" Command="{x:Bind ViewModel.RefreshCommand}" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Empty status -->
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                      Visibility="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource NullToCollapsedConverter}}"/>
+
+            <!-- VOD Items Grid -->
+            <ScrollViewer Padding="20"
+                         Visibility="{x:Bind ViewModel.IsLoadingVods, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <StackPanel Spacing="20">
+                    <GridView ItemsSource="{x:Bind ViewModel.VodItems, Mode=OneWay}"
+                             AutomationProperties.AutomationId="CategoryItemsGrid"
+                             SelectionMode="None"
+                             IsItemClickEnabled="True"
+                             ItemClick="VodItem_Click">
+                        <GridView.ItemTemplate>
+                            <DataTemplate x:DataType="models:VodItem">
+                                <Grid Width="150" Height="250">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="200"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Border Grid.Row="0"
+                                           Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                           CornerRadius="8">
+                                        <Image Source="{x:Bind Picture, Converter={StaticResource StringToImageSourceConverter}}"
+                                              Stretch="UniformToFill"/>
+                                    </Border>
+
+                                    <!-- Folder badge: vod_tag = folder/action -->
+                                    <Border Grid.Row="0"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            Margin="6"
+                                            Padding="6,2"
+                                            CornerRadius="4"
+                                            Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                            Visibility="{x:Bind IsFolder, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="目录"
+                                                  FontSize="11"
+                                                  Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                    </Border>
+
+                                    <!-- 卡片角标（设置可开关） -->
+                                    <Border Grid.Row="0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            Margin="6"
+                                            Padding="6,2"
+                                            CornerRadius="4"
+                                            Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                            Visibility="{x:Bind Remarks, Converter={StaticResource CardBadgeVisibilityConverter}}">
+                                        <TextBlock Text="{x:Bind Remarks}"
+                                                  FontSize="11"
+                                                  Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Row="1" Margin="0,8,0,0">
+                                        <TextBlock Text="{x:Bind Name}"
+                                                  Style="{StaticResource BodyTextBlockStyle}"
+                                                  TextTrimming="CharacterEllipsis"
+                                                  MaxLines="2"/>
+                                        <TextBlock Text="{x:Bind Remarks}"
+                                                  Style="{StaticResource CaptionTextBlockStyle}"
+                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                  TextTrimming="CharacterEllipsis"
+                                                  MaxLines="1"
+                                                  Margin="0,4,0,0"
+                                                  Visibility="{x:Bind Remarks, Converter={StaticResource CardSubtitleVisibilityConverter}}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </GridView.ItemTemplate>
+                    </GridView>
+
+                    <!-- Load More Button -->
+                    <Button Content="加载更多"
+                           Command="{x:Bind ViewModel.LoadMoreCommand}"
+                           HorizontalAlignment="Center"
+                           Visibility="{x:Bind ViewModel.HasMorePages, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

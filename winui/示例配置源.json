@@ -1,0 +1,36 @@
+{
+  "spider": null,
+  "wallpaper": null,
+  "logo": null,
+  "notice": "示例配置源 - 用于测试",
+  "sites": [
+    {
+      "key": "test_site_1",
+      "name": "测试站点1",
+      "type": 1,
+      "api": "https://example.com/api/vod",
+      "searchable": 1,
+      "quickSearch": 0,
+      "changeable": 1
+    },
+    {
+      "key": "test_site_2",
+      "name": "测试站点2",
+      "type": 0,
+      "api": "https://example.com/api/xml",
+      "searchable": 1,
+      "quickSearch": 0,
+      "changeable": 1
+    }
+  ],
+  "parses": [],
+  "lives": [],
+  "doh": [],
+  "proxy": [],
+  "rules": [],
+  "headers": [],
+  "hosts": [],
+  "flags": [],
+  "ads": [],
+  "danmaku": null
+}

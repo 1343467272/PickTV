@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_3D3D3D"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="48dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="加密设备迁移"
+        android:textColor="@android:color/white"
+        android:textSize="32sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/migrationExport"
+            android:layout_width="220dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:focusable="true"
+            android:text="导出迁移文件"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/migrationImport"
+            android:layout_width="220dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:focusable="true"
+            android:text="导入迁移文件"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/migrationLegacyBackup"
+            android:layout_width="220dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:focusable="true"
+            android:text="旧版目录备份"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/migrationClose"
+            android:layout_width="140dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:focusable="true"
+            android:text="返回"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/migrationStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:gravity="center"
+        android:text="迁移文件使用 scrypt + AES-GCM 加密"
+        android:textColor="@color/color_CCFFFFFF"
+        android:textSize="20sp" />
+</LinearLayout>

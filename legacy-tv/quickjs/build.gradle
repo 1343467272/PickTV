@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    compileSdkVersion 33
+
+    buildFeatures {
+        buildConfig false
+    }
+
+    defaultConfig {
+        minSdkVersion 17
+        targetSdkVersion 28
+    }
+
+    buildTypes {
+        debug {
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+        disable 'ExpiredTargetSdkVersion'
+    }
+}
+
+dependencies {
+    // wrapper-android comes from app/libs/wrapper-android-2.1.0-api17.aar (a patched
+    // copy for Android 4.2 / API 17). Application modules can depend on a local
+    // .aar; library modules cannot, so it lives in :app. See
+    // tools/patch-quickjs-wrapper.sh.
+    api 'wang.harlon.quickjs:wrapper-java:2.1.0'
+}

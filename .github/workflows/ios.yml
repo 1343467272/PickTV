@@ -1,0 +1,73 @@
+name: iOS unsigned
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/**"
+      - "docs/IOS.md"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  ios:
+    runs-on: macos-15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.0"
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        run: |
+          mkdir -p build/reports
+          flutter test --file-reporter json:build/reports/flutter-tests.json
+      - name: Build unsigned app
+        run: flutter build ios --release --no-codesign
+      - name: Validate and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="build/ios/iphoneos/Runner.app"
+          info="$app/Info.plist"
+          test -d "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$info")" = "com.fongmi.ios.tv"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$info")" = "16.0"
+
+          forbidden="$(find "$app" -type f \( -iname '*.apk' -o -iname '*.dex' -o -iname '*.jar' -o -iname '*.so' -o -iname '*.exe' \) -print)"
+          if [[ -n "$forbidden" ]]; then
+            echo "Forbidden platform artifacts found:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+          rm -rf build/ios/package build/ios/artifacts
+          mkdir -p build/ios/package/Payload build/ios/artifacts
+          cp -R "$app" build/ios/package/Payload/Runner.app
+          (cd build/ios/package && /usr/bin/zip -qry ../artifacts/PickTV-iOS-unsigned.ipa Payload)
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$app" build/ios/artifacts/PickTV-iOS-unsigned.app.zip
+          (cd build/ios/artifacts && shasum -a 256 PickTV-iOS-unsigned.ipa PickTV-iOS-unsigned.app.zip > SHA256SUMS.txt)
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PickTV-iOS-test-report
+          path: desktop/build/reports/flutter-tests.json
+          if-no-files-found: warn
+      - name: Upload unsigned packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: PickTV-iOS-unsigned
+          path: |
+            desktop/build/ios/artifacts/PickTV-iOS-unsigned.app.zip
+            desktop/build/ios/artifacts/PickTV-iOS-unsigned.ipa
+            desktop/build/ios/artifacts/SHA256SUMS.txt

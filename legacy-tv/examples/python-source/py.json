@@ -1,0 +1,16 @@
+{
+  "sites": [
+    {
+      "key": "PythonDemo",
+      "name": "🐍 Python 完整范例",
+      "type": 3,
+      "api": "file:///sdcard/legacy-python/spider.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 0,
+      "ext": "{\"image_base\":\"https://picsum.photos/seed\",\"request_url\":\"https://example.com/\",\"request_headers\":{\"Accept\":\"text/html,application/json;q=0.9\"},\"media_url\":\"\",\"media_format\":\"application/x-mpegURL\",\"media_headers\":{\"Referer\":\"https://example.com/\"}}"
+    }
+  ],
+  "lives": []
+}

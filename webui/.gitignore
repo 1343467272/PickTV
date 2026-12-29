@@ -1,0 +1,8 @@
+# 本地运行时与打包产物（由 scripts/install-node.sh、packaging/*/build.sh 生成，不入库）
+/runtime/node/
+/qt/build/
+/packaging/arch/*.pkg.tar.zst
+/packaging/docker/*.tar.gz
+/packaging/docker/*.tar.gz.sha256
+/packaging/windows/cache/
+/packaging/windows/*.zip

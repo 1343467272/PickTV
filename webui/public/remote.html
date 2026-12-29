@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>PickTV 遥控器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1a2e'/%3E%3Cpath d='M25 18l24 14-24 14z' fill='%2338c7ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/remote.css">
+</head>
+<body>
+  <div class="rm-app">
+    <header class="rm-head">
+      <div class="rm-brand"><span class="rm-logo">▶</span><span>PickTV 遥控器</span></div>
+      <div class="rm-status" id="rm-status"><span class="rm-dot"></span><span id="rm-status-text">连接中…</span></div>
+    </header>
+
+    <section class="rm-now" id="rm-now">
+      <div class="rm-now-poster" id="rm-now-poster">▶</div>
+      <div class="rm-now-body">
+        <div class="rm-now-label">正在浏览</div>
+        <div class="rm-now-title" id="rm-now-title">PickTV TV</div>
+        <div class="rm-now-sub" id="rm-now-sub">在电视上选择影片，或点下方按钮控制</div>
+        <div class="rm-progress" id="rm-progress" role="slider" aria-label="播放进度"><i id="rm-progress-bar"></i></div>
+        <div class="rm-times"><span id="rm-time-pos">0:00</span><span id="rm-time-dur">0:00</span></div>
+      </div>
+    </section>
+
+    <div class="rm-remote">
+      <div class="rm-touch" id="rm-touch" aria-label="触控板：滑动导航，轻点选择">
+        <div class="rm-touch-inner">
+          <span class="rm-touch-arrow up">▲</span>
+          <span class="rm-touch-arrow down">▼</span>
+          <span class="rm-touch-arrow left">◀</span>
+          <span class="rm-touch-arrow right">▶</span>
+          <span class="rm-touch-center">轻点选择<br><small>滑动导航</small></span>
+        </div>
+      </div>
+
+      <div class="rm-top-buttons">
+        <button class="rm-btn rm-pill" data-key="back" type="button">← <span>返回</span></button>
+        <button class="rm-btn rm-pill" data-key="home" type="button">⌂ <span>主页</span></button>
+      </div>
+
+      <div class="rm-mid-row">
+        <button class="rm-btn rm-round" data-key="playPause" type="button" title="播放/暂停">⏯</button>
+        <button class="rm-btn rm-round" id="rm-fullscreen" data-key="fullscreen" type="button" title="全屏" aria-label="全屏" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="rm-btn rm-round accent" data-action="search" type="button" title="搜索">🔍</button>
+      </div>
+
+      <div class="rm-nav-pad">
+        <button class="rm-btn rm-nav" data-key="up" type="button">▲</button>
+        <div class="rm-nav-mid">
+          <button class="rm-btn rm-nav" data-key="left" type="button">◀</button>
+          <button class="rm-btn rm-nav select" data-key="select" type="button">OK</button>
+          <button class="rm-btn rm-nav" data-key="right" type="button">▶</button>
+        </div>
+        <button class="rm-btn rm-nav" data-key="down" type="button">▼</button>
+      </div>
+
+      <div class="rm-bottom-row">
+        <button class="rm-btn rm-small" data-key="volumeDown" type="button">🔉<span>音量−</span></button>
+        <button class="rm-btn rm-small" data-key="volumeUp" type="button">🔊<span>音量+</span></button>
+        <button class="rm-btn rm-small" data-key="mute" type="button">🔇<span>静音</span></button>
+      </div>
+      <div class="rm-bottom-row">
+        <button class="rm-btn rm-small" data-key="backward" type="button">⏪<span>快退10s</span></button>
+        <button class="rm-btn rm-small" data-key="prev" type="button">⏮<span>上一集</span></button>
+        <button class="rm-btn rm-small" data-key="next" type="button">⏭<span>下一集</span></button>
+        <button class="rm-btn rm-small" data-key="forward" type="button">⏩<span>快进10s</span></button>
+      </div>
+      <button class="rm-stop" data-key="stop" type="button">⏹ 停止播放</button>
+    </div>
+
+    <footer class="rm-foot">同一局域网 · 点击触控板选择 · 滑动导航</footer>
+  </div>
+  <div id="rm-toasts" class="rm-toasts" aria-live="polite"></div>
+  <script type="module" src="/js/remote.js"></script>
+</body>
+</html>

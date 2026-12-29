@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="PickTV.WinUI.Controls.SourceSwitchPanel"
+    x:Name="Root"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="using:PickTV.WinUI.ViewModels"
+    mc:Ignorable="d">
+
+    <Grid Background="#222222" Padding="12" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题 / 收起 -->
+        <Grid Grid.Row="0">
+            <TextBlock Text="换源" Foreground="White" Style="{StaticResource SubtitleTextBlockStyle}"/>
+            <Button Content="&#xE711;" FontFamily="Segoe MDL2 Assets"
+                    HorizontalAlignment="Right" Background="Transparent" Foreground="White"
+                    Padding="6,2" Click="Close_Click" ToolTipService.ToolTip="收起换源"/>
+        </Grid>
+
+        <!-- 搜索 -->
+        <StackPanel Grid.Row="1" Spacing="6">
+            <Grid ColumnSpacing="6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0"
+                         Text="{Binding Keyword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         PlaceholderText="片名"
+                         KeyDown="Keyword_KeyDown"/>
+                <Button Grid.Column="1" Content="搜索" Command="{Binding SearchCommand}"/>
+            </Grid>
+            <ProgressRing IsActive="{Binding IsSearching, Mode=OneWay}" Width="20" Height="20"
+                          HorizontalAlignment="Left" Foreground="White"/>
+            <TextBlock Text="{Binding StatusText}" Foreground="#B0FFFFFF" FontSize="12" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding ErrorText}" Foreground="#FF6B6B" FontSize="12" TextWrapping="Wrap"
+                       Visibility="{Binding ErrorText, Converter={StaticResource StringToBoolConverter}}"/>
+        </StackPanel>
+
+        <!-- 结果：点击即切换到该片源 -->
+        <ListView Grid.Row="2"
+                  ItemsSource="{Binding Results}"
+                  SelectionMode="None"
+                  IsItemClickEnabled="True"
+                  ItemClick="Result_ItemClick"
+                  Background="Transparent">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="MinHeight" Value="0"/>
+                    <Setter Property="Margin" Value="0,2"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:SourceSwitchItem">
+                    <Grid>
+                        <Border CornerRadius="4" Background="#26FFFFFF"/>
+                        <!-- 当前正在播放的源：主题色高亮 -->
+                        <Border CornerRadius="4" Background="#2B7A78"
+                                Visibility="{x:Bind IsCurrent, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        <Grid Margin="10,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="{x:Bind Title}" Foreground="White"
+                                           TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                <TextBlock Text="{x:Bind SiteName}" Foreground="#8EFFFFFF" FontSize="11"
+                                           TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="{x:Bind Badge}" Foreground="#7FE3DE" FontSize="11"
+                                       VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</UserControl>

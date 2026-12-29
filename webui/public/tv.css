@@ -1,0 +1,359 @@
+/* PickTV TV 模式 —— 10-foot 大屏外观
+ *
+ * TV 模式与普通模式共用 app.js 与全部 backend 接口（同一套 page / 弹窗 / 播放器），
+ * 本文件只做「换 UI」：把普通模式的侧边栏外壳改为大屏顶栏，放大控件与海报，
+ * 并给 tv.js 的方向键/遥控焦点加上清晰的焦点环。
+ */
+
+body.tv-mode {
+  font-size: 16px;
+  overflow: hidden;
+}
+
+/* ---------- 外壳：侧边栏 -> 顶部大屏导航 ---------- */
+body.tv-mode #app {
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+body.tv-mode .sidebar {
+  width: 100%;
+  height: 78px;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 0 40px;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(16px);
+  z-index: 30;
+}
+
+body.tv-mode .brand {
+  flex: none;
+  padding: 0 18px 0 0;
+  gap: 10px;
+}
+
+body.tv-mode .brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+
+body.tv-mode .brand-text strong { font-size: 21px; }
+body.tv-mode .brand-text small { font-size: 11px; letter-spacing: 2.4px; }
+
+body.tv-mode .nav {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body.tv-mode .nav::-webkit-scrollbar { display: none; }
+
+body.tv-mode .nav-item {
+  flex: none;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--muted);
+}
+body.tv-mode .nav-item span { display: inline; }
+body.tv-mode .nav-item:hover { background: var(--tint); color: var(--text); }
+body.tv-mode .nav-item.active {
+  background: var(--accent);
+  color: #06121c;
+  box-shadow: 0 6px 24px rgba(56, 199, 255, 0.32);
+}
+html[data-theme="light"] body.tv-mode .nav-item.active { color: #ffffff; }
+body.tv-mode .nav-item.active::before { display: none; }
+body.tv-mode .nav-item.active .icon { color: inherit; }
+
+body.tv-mode .sidebar-foot {
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  border-top: 0;
+  padding-top: 0;
+}
+body.tv-mode .source-chip {
+  width: auto;
+  max-width: 240px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+body.tv-mode .source-chip-text { display: inline; }
+body.tv-mode .conn-indicator { white-space: nowrap; }
+body.tv-mode .conn-indicator span { display: inline; }
+
+body.tv-mode .main-wrap { flex: 1; min-height: 0; }
+
+body.tv-mode .topbar {
+  height: 62px;
+  flex: none;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(10px);
+}
+body.tv-mode .topbar .topbar-back {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+body.tv-mode .topbar-brand { display: none; }
+body.tv-mode .topbar-title { font-size: 20px; }
+body.tv-mode .topbar-actions { gap: 10px; }
+
+body.tv-mode .view {
+  flex: 1;
+  min-height: 0;
+  padding: 26px 40px 150px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+body.tv-mode .page { max-width: none; }
+body.tv-mode .page-head { margin-bottom: 22px; }
+body.tv-mode .page-title { font-size: 30px; }
+
+/* ---------- 焦点环（tv.js 维护 .tv-focused / 原生 focus） ---------- */
+body.tv-mode :focus { outline: none; }
+body.tv-mode .tv-focused {
+  outline: 3px solid #6ee7ff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(110, 231, 255, 0.22);
+  z-index: 4;
+}
+body.tv-mode .nav-item.tv-focused {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(110, 231, 255, 0.5), 0 8px 26px rgba(56, 199, 255, 0.4);
+}
+body.tv-mode .poster-card.tv-focused {
+  outline-offset: 4px;
+  border-radius: 14px;
+  transform: scale(1.05);
+  transition: transform 0.16s ease;
+}
+body.tv-mode .poster-card.tv-focused .poster-frame {
+  border-color: #6ee7ff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(110, 231, 255, 0.4);
+}
+body.tv-mode .btn.tv-focused,
+body.tv-mode .icon-btn.tv-focused {
+  outline-offset: 3px;
+}
+
+/* ---------- 控件尺寸（10-foot 可读性） ---------- */
+body.tv-mode .icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+}
+body.tv-mode .icon-btn.lg { width: 54px; height: 54px; }
+body.tv-mode .icon-btn.xl { width: 68px; height: 68px; }
+body.tv-mode .icon-btn.small-btn { width: 38px; height: 38px; }
+
+body.tv-mode .btn {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
+  border-radius: 12px;
+  gap: 8px;
+}
+body.tv-mode .btn.small {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+body.tv-mode .topbar-btn { height: 40px; padding: 0 14px; font-size: 14px; }
+body.tv-mode .link-btn { font-size: 14px; }
+
+body.tv-mode .input,
+body.tv-mode .select {
+  height: 46px;
+  font-size: 15px;
+  padding-left: 15px;
+  border-radius: 12px;
+}
+body.tv-mode .select.small { height: 38px; font-size: 14px; }
+body.tv-mode .textarea { font-size: 14px; }
+
+body.tv-mode .site-chip,
+body.tv-mode .class-tab,
+body.tv-mode .flag-tab,
+body.tv-mode .chip {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14.5px;
+  border-radius: 11px;
+}
+body.tv-mode .site-chip,
+body.tv-mode .chip { border-radius: 999px; }
+body.tv-mode .site-bar { margin-bottom: 18px; }
+body.tv-mode .site-count { font-size: 13px; }
+body.tv-mode .catalog-section-title { font-size: 17px; }
+
+body.tv-mode .card { border-radius: 18px; }
+body.tv-mode .card-title { font-size: 18px; }
+body.tv-mode .section-title { font-size: 18px; }
+body.tv-mode .section-subtitle { font-size: 14px; }
+body.tv-mode .hint { font-size: 14px; }
+
+/* ---------- 点播/直播海报墙 ---------- */
+body.tv-mode .poster-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 26px 22px;
+}
+body.tv-mode .poster-grid.live-grid {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+body.tv-mode .poster-frame { border-radius: 14px; }
+body.tv-mode .poster-name { font-size: 15px; margin-top: 10px; }
+body.tv-mode .poster-badge { font-size: 12px; padding: 4px 8px; }
+body.tv-mode .poster-ph { font-size: 56px; }
+body.tv-mode .empty-title { font-size: 20px; }
+body.tv-mode .empty-text { font-size: 15px; }
+
+/* ---------- 搜索 ---------- */
+body.tv-mode .search-hero { padding: 22px 24px; }
+body.tv-mode .search-form { gap: 12px; }
+body.tv-mode .search-input-wrap { height: 50px; border-radius: 13px; }
+body.tv-mode .search-input-wrap .search-input { font-size: 16px; height: 46px; }
+body.tv-mode .search-site-select { width: 220px; }
+body.tv-mode .search-summary { font-size: 14px; }
+body.tv-mode .search-site-name { font-size: 19px; }
+body.tv-mode .search-site-meta { font-size: 14px; }
+
+/* ---------- 详情 ---------- */
+body.tv-mode .detail-hero { border-radius: 22px; margin-bottom: 22px; }
+body.tv-mode .detail-hero-inner { gap: 30px; padding: 30px 34px; }
+body.tv-mode .detail-poster { width: 244px; border-radius: 16px; }
+body.tv-mode .detail-title { font-size: clamp(30px, 3vw, 42px); line-height: 1.2; }
+body.tv-mode .meta-chip { font-size: 13.5px; padding: 4px 11px; border-radius: 8px; }
+body.tv-mode .detail-credits { font-size: 14.5px; }
+body.tv-mode .detail-desc { font-size: 15.5px; line-height: 1.75; max-height: 6.4em; }
+body.tv-mode .detail-actions { gap: 12px; margin-top: 20px; }
+body.tv-mode .detail-actions .btn { height: 52px; padding: 0 24px; font-size: 16px; }
+body.tv-mode .detail-episodes { padding: 24px 26px 26px; }
+body.tv-mode .flag-tab { height: 42px; font-size: 15px; padding: 0 16px; }
+body.tv-mode .episode-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  max-height: 46vh;
+}
+body.tv-mode .episode-btn { height: 54px; font-size: 15px; border-radius: 12px; }
+body.tv-mode .resume-banner { padding: 14px 16px; }
+body.tv-mode .resume-info { font-size: 14.5px; }
+
+/* ---------- 播放器 ---------- */
+body.tv-mode .player-layout { grid-template-columns: minmax(0, 1fr) 390px; gap: 22px; }
+body.tv-mode .player-card { padding: 22px 24px; }
+body.tv-mode .player-title { font-size: 27px; }
+body.tv-mode .player-sub { font-size: 15px; }
+body.tv-mode .player-hint { font-size: 14px; }
+body.tv-mode .player-progress-row { margin: 20px 0 12px; gap: 14px; }
+body.tv-mode .time-label { font-size: 14px; }
+body.tv-mode .player-controls { gap: 18px; }
+body.tv-mode .speed-select { width: 92px; }
+body.tv-mode .volume-range { width: 130px; }
+body.tv-mode .diag-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+body.tv-mode .diag-label { font-size: 12.5px; }
+body.tv-mode .diag-value { font-size: 15px; }
+body.tv-mode .tracks-grid { gap: 12px; }
+body.tv-mode .dm-status-title { font-size: 15px; }
+body.tv-mode .dm-actions { gap: 10px; }
+body.tv-mode .mode-chip,
+body.tv-mode .status-pill { font-size: 13px; padding: 4px 11px; }
+body.tv-mode .pl-poster { width: 132px; }
+
+body.tv-mode .playerbar {
+  left: 0;
+  height: 82px;
+  padding: 0 40px;
+  gap: 14px;
+}
+body.tv-mode .pb-poster { width: 40px; height: 56px; border-radius: 7px; }
+body.tv-mode .pb-info { width: 220px; }
+body.tv-mode .pb-title { font-size: 15px; }
+body.tv-mode .pb-sub { font-size: 13px; }
+body.tv-mode .pb-time { font-size: 13px; }
+body.tv-mode .pb-progress { height: 8px; border-radius: 999px; }
+body.tv-mode .pb-progress.tv-focused,
+body.tv-mode .pb-progress-wrap .pb-progress:hover { outline: 3px solid #6ee7ff; outline-offset: 4px; }
+
+/* ---------- 收藏 / 历史 / 一起看 / 设置 ---------- */
+body.tv-mode .history-item { padding: 16px 18px; gap: 16px; }
+body.tv-mode .mini-poster { width: 60px; height: 84px; border-radius: 10px; }
+body.tv-mode .history-title { font-size: 17px; }
+body.tv-mode .history-sub { font-size: 14px; }
+body.tv-mode .party-layout { grid-template-columns: minmax(0, 1fr) 420px; }
+body.tv-mode .room-code { font-size: 38px; }
+body.tv-mode .party-media-title { font-size: 21px; }
+body.tv-mode .member-row { padding: 12px 12px; }
+body.tv-mode .member-name { font-size: 15px; }
+body.tv-mode .chat-bubble { font-size: 15px; }
+body.tv-mode .settings-grid { gap: 22px; }
+body.tv-mode .settings-card { padding: 22px 24px; }
+body.tv-mode .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.tv-mode .onboarding-hero h1 { font-size: 40px; }
+body.tv-mode .onboarding-card { padding: 28px 30px; }
+body.tv-mode .onboarding-sub { font-size: 16px; }
+body.tv-mode .saved-source-url { font-size: 14px; }
+
+/* ---------- 弹窗 / Toast ---------- */
+body.tv-mode .modal-backdrop { padding: 60px 24px 48px; }
+body.tv-mode .modal {
+  width: min(720px, 92vw);
+  border-radius: 22px;
+}
+body.tv-mode .modal.wide { width: min(1080px, 94vw); }
+body.tv-mode .modal-head { padding: 18px 24px; }
+body.tv-mode .modal-title { font-size: 22px; }
+body.tv-mode .modal-body { padding: 22px 24px 24px; }
+body.tv-mode .modal .modal-close { width: 42px; height: 42px; }
+body.tv-mode .modal-actions .btn { min-width: 108px; }
+body.tv-mode .tv-remote-field { margin-top: 12px; }
+body.tv-mode .tv-remote-modal .hint code { font-size: 0.95em; }
+body.tv-mode .toast { font-size: 15px; padding: 13px 18px; border-radius: 13px; }
+
+/* ---------- 窄屏兼容（小尺寸电视/窗口保持横向导航不折叠） ---------- */
+@media (max-width: 1060px) {
+  body.tv-mode .sidebar { width: 100%; height: 68px; padding: 0 20px; gap: 12px; }
+  body.tv-mode .brand { padding-right: 6px; }
+  body.tv-mode .brand-text { display: flex; }
+  body.tv-mode .brand-mark { width: 36px; height: 36px; }
+  body.tv-mode .nav-item { padding: 0 16px; height: 44px; font-size: 16px; }
+  body.tv-mode .nav-item span { display: inline; }
+  body.tv-mode .sidebar-foot { gap: 8px; }
+  body.tv-mode .source-chip { max-width: 150px; }
+  body.tv-mode .conn-indicator { display: none; }
+  body.tv-mode .topbar { padding: 0 20px; height: 56px; }
+  body.tv-mode .view { padding: 20px 20px 140px; }
+  body.tv-mode .playerbar { left: 0; padding: 0 20px; }
+  body.tv-mode .player-layout { grid-template-columns: 1fr; }
+  body.tv-mode .party-layout { grid-template-columns: 1fr; }
+  body.tv-mode .settings-grid { grid-template-columns: 1fr; }
+  body.tv-mode .poster-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
+}
+
+@media (max-width: 760px) {
+  body.tv-mode .topbar-btn span { display: inline; }
+  body.tv-mode .brand-text { display: none; }
+  body.tv-mode .source-chip { display: none; }
+  body.tv-mode .sidebar { padding: 0 14px; }
+  body.tv-mode .view { padding: 16px 14px 130px; }
+  body.tv-mode .playerbar { padding: 0 12px; height: 70px; }
+}

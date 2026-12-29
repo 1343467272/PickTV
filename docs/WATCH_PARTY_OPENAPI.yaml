@@ -1,0 +1,478 @@
+openapi: 3.1.0
+info:
+  title: PickTV Watch Party API
+  version: 1.2.0
+  description: >-
+    Authoritative room, playback, chat and moderation API. LiveKit carries broadcasts and audio.
+    Rooms continuously remaining at playing=false for 30 minutes close with a ROOM_CLOSED
+    event whose reason is playback_idle. Activity while paused does not reset this timer;
+    the existing 10-minute empty-room deadline still applies when it expires first.
+servers:
+  - url: https://party.example.com
+security: []
+paths:
+  /healthz:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, version]
+                properties:
+                  status: { type: string, const: ok }
+                  version: { type: integer, const: 1 }
+  /v1/time:
+    get:
+      operationId: serverTime
+      responses:
+        "200":
+          description: Current Unix time in milliseconds
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [serverTime]
+                properties:
+                  serverTime: { type: integer, format: int64 }
+  /v1/rooms:
+    post:
+      operationId: createRoom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/IdentityRequest"
+                - type: object
+                  required: [createKey, media]
+                  properties:
+                    createKey: { type: string, writeOnly: true }
+                    roomCode:
+                      type: string
+                      maxLength: 6
+                      pattern: "^$|^[A-HJ-NP-Za-hj-np-z0123456789]{6}$"
+                      description: Optional custom room code. Empty or omitted values use a server-generated code; an occupied code returns 409.
+                    media: { $ref: "#/components/schemas/MediaDescriptor" }
+                    playback:
+                      allOf:
+                        - $ref: "#/components/schemas/PlaybackState"
+                      description: Optional initial host playback state. The server always replaces its media field with the validated media descriptor.
+                    sourceBundle:
+                      allOf:
+                        - $ref: "#/components/schemas/SourceBundle"
+                      description: Optional host source configuration URLs. Query parameters are preserved and visible to all joined members.
+      responses:
+        "201": { $ref: "#/components/responses/Session" }
+        "400": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/join:
+    post:
+      operationId: joinRoom
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IdentityRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/Session" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}:
+    parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+    get:
+      operationId: getSnapshot
+      security: [{ roomSession: [] }]
+      responses:
+        "200":
+          description: Current authoritative room snapshot
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Snapshot" }
+        "401": { $ref: "#/components/responses/Error" }
+    delete:
+      operationId: closeRoom
+      security: [{ roomSession: [] }]
+      responses:
+        "204": { description: Room closed and all persisted data deleted }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/refresh:
+    post:
+      operationId: refreshTokens
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/EmptyObject" }
+      responses:
+        "200": { $ref: "#/components/responses/Session" }
+        "401": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/heartbeat:
+    post:
+      operationId: heartbeat
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/EmptyObject" }
+      responses:
+        "204": { description: Presence extended }
+        "401": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/leave:
+    post:
+      operationId: leaveRoom
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/EmptyObject" }
+      responses:
+        "204": { description: Participant left }
+        "401": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/playback:
+    post:
+      operationId: sendPlaybackCommand
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/Playback" }
+      responses:
+        "200": { $ref: "#/components/responses/Envelope" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/snapshot:
+    post:
+      operationId: sendPlaybackSnapshot
+      description: Sends a lossy low-latency SNAPSHOT. Only the active controller may call this endpoint; the submitted type is ignored.
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/Playback" }
+      responses:
+        "200": { $ref: "#/components/responses/Envelope" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/sources:
+    put:
+      operationId: updateSharedSources
+      description: Host-only update or clear of room-level shared source configuration. Broadcasts SOURCE_BUNDLE and increments room sequence.
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [sourceBundle]
+              properties:
+                sourceBundle:
+                  oneOf:
+                    - $ref: "#/components/schemas/SourceBundle"
+                    - type: "null"
+      responses:
+        "200":
+          description: Updated room
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Room" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/chat:
+    post:
+      operationId: sendChat
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1, maxLength: 500 }
+      responses:
+        "201":
+          description: Stored message
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChatMessage" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/controller:
+    post:
+      operationId: transferController
+      description: Host-only legacy operation. Grants the target playback control and makes it the active controller.
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/ParticipantTarget" }
+      responses:
+        "200":
+          description: Updated room authority
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Room" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/controller/request:
+    post:
+      operationId: requestControl
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/EmptyObject" }
+      responses:
+        "204": { description: Request broadcast to the room host }
+        "401": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/controllers/{participantId}:
+    parameters:
+      - { $ref: "#/components/parameters/RoomCode" }
+      - { $ref: "#/components/parameters/ParticipantId" }
+    put:
+      operationId: grantPlaybackControl
+      description: Host-only idempotent grant. Granting does not change the active controller.
+      security: [{ roomSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/EmptyObject" }
+      responses:
+        "204": { description: Playback control granted }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      operationId: revokePlaybackControl
+      description: Host-only idempotent revoke. Revoking the active controller makes the host active; host control cannot be revoked.
+      security: [{ roomSession: [] }]
+      responses:
+        "204": { description: Playback control revoked }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/rooms/{code}/moderation:
+    post:
+      operationId: moderateParticipant
+      description: Host only. mute_all does not require participantId; other actions do.
+      parameters: [{ $ref: "#/components/parameters/RoomCode" }]
+      security: [{ roomSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [action]
+              properties:
+                participantId: { type: string }
+                action:
+                  type: string
+                  enum: [block_mic, allow_mic, kick, mute_all]
+      responses:
+        "204": { description: Moderation applied }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    roomSession:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    RoomCode:
+      name: code
+      in: path
+      required: true
+      description: Case-insensitive room code; canonical responses use uppercase.
+      schema: { type: string, minLength: 6, maxLength: 6, pattern: "^[A-HJ-NP-Za-hj-np-z0123456789]{6}$" }
+    ParticipantId:
+      name: participantId
+      in: path
+      required: true
+      schema: { type: string }
+  requestBodies:
+    EmptyObject:
+      required: false
+      content:
+        application/json:
+          schema: { type: object, additionalProperties: false }
+    Playback:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [type, state]
+            properties:
+              type:
+                type: string
+                enum: [LOAD, PLAY, PAUSE, SEEK, SET_SPEED, CHANGE_EPISODE, SNAPSHOT]
+              state: { $ref: "#/components/schemas/PlaybackState" }
+    ParticipantTarget:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [participantId]
+            properties:
+              participantId: { type: string }
+  responses:
+    Session:
+      description: Room session and short-lived LiveKit credentials
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/SessionResponse" }
+    Envelope:
+      description: Authoritative event sent to LiveKit
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Envelope" }
+    Error:
+      description: Error response
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+  schemas:
+    RoomCode:
+      type: string
+      minLength: 6
+      maxLength: 6
+      pattern: "^[ABCDEFGHJKLMNPQRSTUVWXYZ0123456789]{6}$"
+      description: Six uppercase characters; letters I and O are excluded.
+    IdentityRequest:
+      type: object
+      additionalProperties: false
+      required: [nickname, deviceID]
+      properties:
+        nickname: { type: string, minLength: 1, maxLength: 24 }
+        deviceID: { type: string, minLength: 8, maxLength: 128 }
+    MediaDescriptor:
+      type: object
+      additionalProperties: false
+      required: [siteKey, vodId, vodName, episodeIndex]
+      properties:
+        siteKey: { type: string }
+        vodId: { type: string }
+        vodName: { type: string }
+        vodPic: { type: string }
+        flag: { type: string }
+        episodeName: { type: string }
+        episodeIndex: { type: integer, minimum: 0 }
+    PlaybackState:
+      type: object
+      additionalProperties: false
+      required: [media, positionMs, durationMs, playing, speed, updatedAt]
+      properties:
+        media: { $ref: "#/components/schemas/MediaDescriptor" }
+        positionMs: { type: integer, format: int64, minimum: 0 }
+        durationMs: { type: integer, format: int64, minimum: 0 }
+        playing: { type: boolean }
+        speed: { type: number, minimum: 0.25, maximum: 4 }
+        updatedAt: { type: integer, format: int64 }
+    SourceBundle:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        version: { type: integer, const: 1 }
+        vodConfigUrl:
+          type: string
+          format: uri
+          maxLength: 4096
+          pattern: "^https?://"
+        liveConfigUrl:
+          type: string
+          format: uri
+          maxLength: 4096
+          pattern: "^https?://"
+    Room:
+      type: object
+      required: [code, hostId, controllerId, sequence, mediaEpoch, playback, createdAt, expiresAt]
+      properties:
+        code: { $ref: "#/components/schemas/RoomCode" }
+        hostId: { type: string }
+        controllerId:
+          type: string
+          description: Participant currently responsible for periodic playback snapshots. The last authorized member to submit a reliable playback command becomes active.
+        sequence: { type: integer, format: int64 }
+        mediaEpoch: { type: integer, format: int64 }
+        playback: { $ref: "#/components/schemas/PlaybackState" }
+        sourceBundle: { $ref: "#/components/schemas/SourceBundle" }
+        createdAt: { type: integer, format: int64 }
+        expiresAt: { type: integer, format: int64 }
+    Participant:
+      type: object
+      required: [id, nickname, joinedAt, active, micBlocked, canControl]
+      properties:
+        id: { type: string }
+        nickname: { type: string }
+        joinedAt: { type: integer, format: int64 }
+        active: { type: boolean }
+        micBlocked: { type: boolean }
+        canControl:
+          type: boolean
+          description: Whether this participant may submit reliable playback commands. The host is always true.
+    ChatMessage:
+      type: object
+      required: [id, participantId, nickname, text, createdAt]
+      properties:
+        id: { type: string }
+        participantId: { type: string }
+        nickname: { type: string }
+        text: { type: string }
+        createdAt: { type: integer, format: int64 }
+    Snapshot:
+      type: object
+      required: [room, participants, messages]
+      properties:
+        room: { $ref: "#/components/schemas/Room" }
+        participants:
+          type: array
+          maxItems: 50
+          items: { $ref: "#/components/schemas/Participant" }
+        messages:
+          type: array
+          maxItems: 100
+          items: { $ref: "#/components/schemas/ChatMessage" }
+    SessionResponse:
+      type: object
+      required: [roomCode, participantId, sessionToken, livekitUrl, livekitToken, snapshot]
+      properties:
+        roomCode: { $ref: "#/components/schemas/RoomCode" }
+        participantId: { type: string }
+        sessionToken: { type: string, writeOnly: true }
+        livekitUrl: { type: string, format: uri }
+        livekitToken: { type: string, writeOnly: true }
+        snapshot: { $ref: "#/components/schemas/Snapshot" }
+    Envelope:
+      type: object
+      required: [version, type, roomId, mediaEpoch, sequence, serverTime, payload]
+      properties:
+        version: { type: integer, const: 1 }
+        type: { type: string }
+        roomId: { type: string }
+        mediaEpoch: { type: integer, format: int64 }
+        sequence: { type: integer, format: int64 }
+        serverTime: { type: integer, format: int64 }
+        senderId: { type: string }
+        payload: {}
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }

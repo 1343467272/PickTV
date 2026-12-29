@@ -1,0 +1,5 @@
+rootProject.name = "PickTVLegacy"
+include ':app'
+include ':player'
+include ':quickjs'
+include ':pyramid'

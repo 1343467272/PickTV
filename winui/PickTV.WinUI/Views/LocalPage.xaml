@@ -1,0 +1,93 @@
+<Page x:Class="PickTV.WinUI.Views.LocalPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部工具栏 -->
+        <Grid Grid.Row="0" Padding="24" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="本地媒体"
+                      Style="{StaticResource TitleTextBlockStyle}"
+                      VerticalAlignment="Center"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                <Button Click="OnAddFileClick">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE8E5;" FontSize="16"/>
+                        <TextBlock Text="添加文件"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Click="OnAddFolderClick">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE8B7;" FontSize="16"/>
+                        <TextBlock Text="添加文件夹"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- 媒体列表 -->
+        <Grid Grid.Row="1">
+            <!-- 空状态 -->
+            <StackPanel x:Name="EmptyState"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Spacing="16">
+                <FontIcon Glyph="&#xE8B7;" FontSize="64" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <TextBlock Text="暂无本地媒体文件"
+                          Style="{StaticResource BodyTextBlockStyle}"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <TextBlock Text="点击上方按钮添加文件或文件夹"
+                          Style="{StaticResource CaptionTextBlockStyle}"
+                          Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+            </StackPanel>
+
+            <!-- 文件列表 -->
+            <ScrollViewer x:Name="MediaList" Visibility="Collapsed" Padding="24">
+                <ListView SelectionMode="Single" IsItemClickEnabled="True" ItemClick="OnItemClick">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="4" Margin="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 图标 -->
+                                <FontIcon Grid.Column="0" Glyph="&#xE8B2;" FontSize="32" Margin="0,0,16,0"/>
+
+                                <!-- 信息 -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                    <TextBlock Text="文件名.mp4"
+                                              Style="{StaticResource BodyStrongTextBlockStyle}"
+                                              TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="路径 | 大小"
+                                              Style="{StaticResource CaptionTextBlockStyle}"
+                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+
+                                <!-- 操作按钮 -->
+                                <Button Grid.Column="2" Content="播放" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

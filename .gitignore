@@ -1,0 +1,75 @@
+.idea
+.vscode
+.gradle
+.kotlin
+.github
+!.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/desktop-windows.yml
+!.github/workflows/legacy-tv.yml
+!.github/workflows/ios.yml
+!.github/workflows/webui-windows.yml
+.settings
+*build
+*.jks
+NUL
+desktop/build_codex/
+desktop/build_codex_delete/
+desktop/build_codex_utf8/
+desktop/build_codex_windows_latest/
+*.hprof
+*.properties
+!gradle/wrapper/gradle-wrapper.properties
+lib-*.aar
+/Release
+.env
+.env.lan
+.env.sakurafrp
+watchparty-server/deploy/frpc.env
+watchparty-server/data/
+
+# 内置的 mpv-Yaozhi 发行版（约 790MB）：由 winui/vendor-mpv-yaozhi.ps1 生成，随构建/发布包分发，不进 git
+winui/third_party/mpv-Yaozhi/
+# 预置的 libmpv（约 30MB，官方 dev 构建）：本地放置，构建时随包分发，不进 git
+winui/third_party/libmpv/*.dll
+# WinUI 构建产物与可下载的运行时资源
+winui/**/bin/
+winui/**/obj/
+winui/**/.vs/
+winui/**/*.user
+winui/publish/
+winui/build_log.txt
+winui/debug.log
+# 内置 Node 运行时（约 70MB）：由 winui/download-nodejs.ps1 下载，随发布包分发，应用缺失时回退系统 Node
+winui/PickTV.WinUI/Assets/nodejs/node.exe
+watchparty-server/*.db*
+watchparty-server/dist/
+.gradle-home/
+# 懒人版内置资源（本地构建输入，含个人配置，不入库）
+app/src/main/assets/lazy_default.json
+app/src/main/assets/lazy_danmu_api.zip
+# 本地代理/临时文件
+.claude/
+
+# 局域网转码服务（transcode-server）与 Windows 托盘程序的本地构建产物
+.transcode/
+transcode-tray/bin/
+transcode-tray/obj/
+
+# 运行/崩溃日志与本地打包产物（不入库）
+phone.log
+replay_pid*.log
+hs_err_pid*.log
+watchparty-server.zip
+winui/**/build_detailed.log
+winui/**/*.binlog
+
+# 私有工作记忆与本地构建产物（不入库）
+.workbuddy/
+winui/PickTV.WinUI/xaml_error.log
+watchparty-server/*-release.tar
+
+# 本地环境转储（含用户名与安装路径，不入库）
+winui/PickTV.WinUI/env.txt

@@ -1,0 +1,15 @@
+[Unit]
+Description=PickTV WebUI (Linux 原生 mpv 播放)
+Documentation=file:///usr/share/doc/picktv-webui/README.md
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/picktv-webui --open --exit-on-window-close --port 8095
+Restart=on-failure
+RestartSec=3
+# mpv 需要图形会话；systemd --user 服务默认继承登录会话环境
+Environment=PICKTV_WEBUI_NODE=/opt/picktv-webui/runtime/node/bin/node
+
+[Install]
+WantedBy=default.target

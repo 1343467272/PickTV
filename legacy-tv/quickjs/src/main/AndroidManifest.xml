@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.whl.quickjs.android" >
+
+    <!-- wrapper-android 2.1.0 declares minSdk 18. Its Java code only uses
+         android.util.Log and its .so only needs libc/liblog/libm/libdl, so it is
+         safe down to API 17. -->
+    <uses-sdk tools:overrideLibrary="com.whl.quickjs.android" />
+
+</manifest>

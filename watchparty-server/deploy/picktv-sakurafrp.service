@@ -1,0 +1,31 @@
+[Unit]
+Description=PickTV Watch Party SakuraFrp tunnels
+Documentation=https://doc.natfrp.com/frpc/usage.html
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=picktv-frpc
+Group=picktv-frpc
+EnvironmentFile=/etc/picktv-watchparty/sakurafrp.env
+WorkingDirectory=/etc/picktv-watchparty/frpc
+ExecStartPre=/usr/local/libexec/picktv-watchparty/check-sakurafrp.sh --local
+ExecStart=/usr/local/bin/frpc --disable_log_color -f ${SAKURA_FRPC_STARTUP}
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

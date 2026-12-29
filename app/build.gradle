@@ -1,0 +1,233 @@
+plugins {
+    alias libs.plugins.android.application
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream {
+        localProps.load(it)
+    }
+}
+
+// Native libass is enabled by default. Builds can explicitly disable it with
+// -PpicktvEnableLibass=false; incomplete native inputs still use JNI fallback.
+def picktvEnableLibass = providers.gradleProperty('picktvEnableLibass').orNull ?: 'ON'
+def picktvLibassRequested = picktvEnableLibass.equalsIgnoreCase('true') ||
+        picktvEnableLibass.equalsIgnoreCase('on') || picktvEnableLibass == '1'
+
+android {
+    namespace = 'com.fongmi.android.tv'
+
+    compileSdk libs.versions.compileSdk.get().toInteger()
+
+    defaultConfig {
+        applicationId "com.fongmi.android.tv"
+        minSdk libs.versions.minSdk.get().toInteger()
+        targetSdk libs.versions.targetSdk.get().toInteger()
+        externalNativeBuild {
+            cmake {
+                arguments "-DPICKTV_ENABLE_LIBASS=${picktvEnableLibass.toUpperCase()}"
+            }
+        }
+        versionCode 579
+        versionName "5.5.29"
+        buildConfigField 'boolean', 'PICKTV_LIBASS_REQUESTED', picktvLibassRequested.toString()
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString(), "eventBusIndex": "com.fongmi.android.tv.event.EventIndex"]
+            }
+        }
+    }
+
+    flavorDimensions = ["mode", "abi"]
+
+    productFlavors {
+        leanback {
+            dimension "mode"
+        }
+        mobile {
+            dimension "mode"
+        }
+        arm64_v8a {
+            dimension "abi"
+            ndk { abiFilters "arm64-v8a" }
+        }
+        armeabi_v7a {
+            dimension "abi"
+            ndk { abiFilters "armeabi-v7a" }
+        }
+    }
+
+    buildFeatures {
+        aidl = true
+        buildConfig = true
+        viewBinding = true
+    }
+
+    if (localProps['storeFile']) {
+        signingConfigs {
+            release {
+                storeFile file(localProps['storeFile'])
+                keyAlias localProps['keyAlias']
+                keyPassword localProps['storePassword']
+                storePassword localProps['storePassword']
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+        }
+    }
+
+    buildTypes {
+        debug {
+            def testSuffix = providers.gradleProperty('picktvApplicationIdSuffix').orNull
+            if (testSuffix) applicationIdSuffix testSuffix
+        }
+        release {
+            // Same opt-in suffix as debug, so a release build can be installed for an
+            // apples-to-apples isolation test without touching the real release package.
+            def testSuffix = providers.gradleProperty('picktvApplicationIdSuffix').orNull
+            if (testSuffix) applicationIdSuffix testSuffix
+            // R8 is the release default. -PpicktvNoMinify builds a release-signed but unshrunk APK
+            // for local testing on a host where the R8 step is unstable; the version is untouched.
+            def noMinify = providers.gradleProperty('picktvNoMinify').isPresent()
+            minifyEnabled = !noMinify
+            shrinkResources = !noMinify
+            if (signingConfigs.findByName('release') != null && !providers.gradleProperty('picktvSkipReleaseSigning').isPresent()) signingConfig = signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'proguard-rules-media.pro'
+        }
+    }
+
+    configurations.configureEach {
+        exclude group: 'stax', module: 'stax-api'
+        exclude group: 'xpp3', module: 'xpp3'
+        exclude group: 'com.android.support'
+        resolutionStrategy {
+            force libs.okhttp
+        }
+    }
+
+    lint {
+        disable 'UnsafeOptInUsageError'
+        disable 'ExpiredTargetSdkVersion'
+    }
+
+    // Media3 helpers touch android.text/util stubs from JVM unit tests; returning
+    // defaults keeps those pure-logic tests runnable without Robolectric.
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType('release')) { variant ->
+        def flavors = variant.productFlavors.collectEntries { [(it.first): it.second] }
+        def mode = flavors['mode'] ?: 'mode'
+        def abi = flavors['abi'] ?: 'abi'
+        variant.outputs.each { output ->
+            output.outputFileName.set("${mode}-${abi}.apk")
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 弹幕引擎补丁（滚动弹幕固定速度）
+//
+// 内置 danmaku AAR 的滚动时长来自全局配置，无法按每条弹幕宽度计算时长，
+// 因此仓库内自带 DanmakuConfig / DanmakuPainter / DanmakuTrackManager 三个类的
+// 补丁源码（app/src/main/java/androidx/media3/ui/danmaku/）。这里把这三个类从
+// AAR 中剔除后重新打包，避免 D8 出现 duplicate class；其余 55 个类仍取自 AAR，
+// AAR 升级时若签名变化会在编译期直接报错，不会静默失效。
+// ---------------------------------------------------------------------------
+def patchedDanmakuAar = layout.buildDirectory.file('patched-libs/lib-ui-danmaku-release.aar')
+
+tasks.register('stripDanmakuEngineClasses') {
+    def sourceAar = file('libs/lib-ui-danmaku-release.aar')
+    def outputAar = patchedDanmakuAar.get().asFile
+    inputs.file(sourceAar).withPropertyName('danmakuAar')
+    outputs.file(outputAar).withPropertyName('patchedDanmakuAar')
+    doLast {
+        def work = new File(temporaryDir, 'aar')
+        delete work
+        copy { from zipTree(sourceAar); into work }
+        def classesJar = new File(work, 'classes.jar')
+        def stripped = new File(temporaryDir, 'classes-stripped.jar')
+        stripped.delete()
+        ant.zip(destfile: stripped) {
+            zipfileset(src: classesJar) {
+                exclude(name: 'androidx/media3/ui/danmaku/DanmakuConfig*.class')
+                exclude(name: 'androidx/media3/ui/danmaku/DanmakuPainter.class')
+                exclude(name: 'androidx/media3/ui/danmaku/DanmakuTrackManager.class')
+            }
+        }
+        classesJar.delete()
+        if (!stripped.renameTo(classesJar)) throw new GradleException('无法替换 classes.jar')
+        outputAar.parentFile.mkdirs()
+        outputAar.delete()
+        ant.zip(destfile: outputAar) { zipfileset(dir: work) }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.aar"], exclude: ["lib-ui-danmaku-release.aar"])
+    implementation(files(patchedDanmakuAar) { builtBy 'stripDanmakuEngineClasses' })
+    implementation project(':catvod')
+    implementation project(':chaquo')
+    implementation project(':hook')
+    implementation project(':quickjs')
+    implementation project(':node-mobile')
+    implementation libs.appcompat
+    implementation libs.lifecycle.service
+    implementation libs.media
+    implementation libs.palette
+    implementation libs.recyclerview
+    implementation libs.room.runtime
+    implementation libs.splashscreen
+    implementation libs.swiperefreshlayout
+    implementation libs.viewpager2
+    implementation libs.android.gif.drawable
+    implementation libs.bouncycastle
+    implementation libs.bundles.glide
+    implementation libs.bundles.jupnp
+    implementation libs.customactivityoncrash
+    implementation libs.eventbus
+    implementation libs.flexbox
+    implementation libs.rtmp.client
+    implementation libs.lottie
+    implementation libs.livekit
+    implementation('androidx.media3:media3-effect:1.11.0') { transitive = false }
+    implementation(libs.nextlib.media3ext) {
+        exclude group: 'androidx.media3'
+    }
+    implementation libs.material
+    implementation libs.materialdesigncolors
+    implementation libs.nanohttpd
+    implementation libs.newpipeextractor
+    implementation libs.permissionx
+    implementation libs.simple.xml
+    implementation libs.textdrawable
+    leanbackImplementation libs.leanback
+    leanbackImplementation libs.androidautosize
+    mobileImplementation libs.biometric
+    mobileImplementation libs.zxing.android.embedded
+    implementation libs.zxing.core
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    annotationProcessor libs.room.compiler
+    annotationProcessor libs.eventbus.annotation.processor
+    annotationProcessor libs.glide.compiler
+    coreLibraryDesugaring libs.desugar
+}

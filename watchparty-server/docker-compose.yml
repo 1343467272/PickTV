@@ -1,0 +1,75 @@
+name: picktv-watchparty
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.9.6
+    command: --config /etc/livekit.yaml
+    restart: unless-stopped
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    volumes:
+      - ./deploy/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7881:7881/tcp"
+      - "3478:3478/udp"
+      - "50000-50100:50000-50100/udp"
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+  watchparty:
+    image: "${WATCHPARTY_IMAGE:-picktv-watchparty-server:release-amd64}"
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - livekit
+    environment:
+      LISTEN_ADDR: :8080
+      PUBLIC_URL: "https://${PARTY_DOMAIN}"
+      LIVEKIT_URL: "wss://${LIVEKIT_DOMAIN}"
+      LIVEKIT_API_URL: http://livekit:7880
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET}"
+      CREATE_KEY: "${CREATE_KEY}"
+      SESSION_SECRET: "${SESSION_SECRET}"
+      DATABASE_PATH: /data/watchparty.db
+    volumes:
+      - watchparty-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    depends_on:
+      - watchparty
+      - livekit
+    environment:
+      PARTY_DOMAIN: "${PARTY_DOMAIN}"
+      LIVEKIT_DOMAIN: "${LIVEKIT_DOMAIN}"
+      ACME_EMAIL: "${ACME_EMAIL}"
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      options:
+        max-size: 20m
+        max-file: "5"
+
+volumes:
+  watchparty-data:
+  caddy-data:
+  caddy-config:

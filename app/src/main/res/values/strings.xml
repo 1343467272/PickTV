@@ -1,0 +1,699 @@
+<resources xmlns:xliff="http://schemas.android.com/apk/res-auto">
+
+    <!-- App -->
+    <string name="app_name">TV</string>
+
+    <!-- Live -->
+    <string name="live_pass">Pass</string>
+    <string name="live_refresh">Refresh</string>
+    <string name="live_line">Line <xliff:g name="name">%s</xliff:g></string>
+
+    <!-- Detail -->
+    <string name="detail_title"><xliff:g name="name">%1$s</xliff:g> : <xliff:g name="site">%2$s</xliff:g></string>
+    <string name="detail_site">Site: <xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_year">Year: <xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_area">Area: <xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_type">Type: <xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_director">Director: <xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_actor">Actor: <xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_content">Summary: <xliff:g name="name">%s</xliff:g></string>
+    <string name="detail_desc">Summary</string>
+
+    <!-- Keep -->
+    <string name="keep">Keep</string>
+    <string name="keep_add">Added</string>
+    <string name="keep_del">Removed</string>
+
+    <!-- Play -->
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="play_op">OP</string>
+    <string name="play_ed">ED</string>
+    <string name="play_ed_no_duration">Duration is not known yet, so the credits cannot be marked</string>
+    <string name="play_ed_no_position">Playback is already over, so the credits cannot be marked</string>
+    <string name="play_ed_marked">Credits marked: %1$s left</string>
+    <string name="play_op_no_duration">Duration is not known yet, so the intro cannot be marked</string>
+    <string name="play_op_no_position">Play forward a little, then mark the intro</string>
+    <string name="play_op_too_late">Mark the intro within the first %1$s</string>
+    <string name="play_exo">EXO</string>
+    <string name="play_next">Next</string>
+    <string name="play_prev">Prev</string>
+    <string name="play_stop">Stop</string>
+    <string name="play_repeat">Repeat</string>
+    <string name="play_forward">→</string>
+    <string name="play_backward">←</string>
+    <string name="play_speed">1.00</string>
+    <string name="play_reset">Reset</string>
+    <string name="play_decode">Hard</string>
+    <string name="play_timer">Timer</string>
+    <string name="play_title">Chapter</string>
+    <string name="play_scale">Default</string>
+    <string name="play_config">Config</string>
+    <string name="play_change">Change</string>
+    <string name="play_invert">Invert</string>
+    <string name="play_across">Across</string>
+    <string name="play_reverse">Reverse</string>
+    <string name="play_track_text">Text</string>
+    <string name="play_track_audio">Audio</string>
+    <string name="play_track_video">Video</string>
+    <string name="offset_text">Text offset</string>
+    <string name="offset_audio">Audio offset</string>
+    <string name="offset_setting">Offset settings</string>
+    <string name="play_forward_hint">Normal play switched</string>
+    <string name="play_backward_hint">Reverse play switched</string>
+    <string name="play_ready">Ready to play: <xliff:g name="name">%s</xliff:g></string>
+    <string name="play_switch_flag">Switching flag to <xliff:g name="name">%s</xliff:g></string>
+    <string name="play_switch_site">Switching site to <xliff:g name="name">%s</xliff:g></string>
+    <string name="play_switch_parse">Switching parse to <xliff:g name="name">%s</xliff:g></string>
+
+    <!-- Danmaku Setting -->
+    <string name="danmaku">Danmaku</string>
+    <string name="danmaku_select">Select danmaku</string>
+    <string name="danmaku_save_local">Save danmaku</string>
+    <string name="danmaku_save_local_done">Danmaku saved</string>
+    <string name="danmaku_save_local_failed">Could not save danmaku</string>
+    <string name="danmaku_link_associate">Associate by link</string>
+    <string name="danmaku_link_hint">Paste a playback page URL</string>
+    <string name="danmaku_setting">Danmaku setting</string>
+    <string name="danmaku_text_size">Text scale</string>
+    <string name="danmaku_transparency">Opacity</string>
+    <string name="danmaku_text_bold">Bold</string>
+    <string name="danmaku_style_mode">Text style</string>
+    <string name="danmaku_style_none">None</string>
+    <string name="danmaku_style_shadow">Shadow</string>
+    <string name="danmaku_style_stroke">Stroke</string>
+    <string name="danmaku_style_projection">Projection</string>
+    <string name="danmaku_shadow_transparency">Shadow opacity</string>
+    <string name="danmaku_stroke_width">Stroke width</string>
+    <string name="danmaku_projection_offset_x">Projection offset X</string>
+    <string name="danmaku_projection_offset_y">Projection offset Y</string>
+    <string name="danmaku_projection_transparency">Projection opacity</string>
+    <string name="danmaku_color_mode">Color mode</string>
+    <string name="danmaku_color_default">Default</string>
+    <string name="danmaku_color_colorful">Colorful</string>
+    <string name="danmaku_color_gradient">Gradient</string>
+    <string name="danmaku_color_override_hint">Original colors will be ignored</string>
+    <string name="danmaku_auto">Auto</string>
+    <string name="danmaku_duration">Scroll duration</string>
+    <string name="danmaku_fixed_duration">Fixed duration</string>
+    <string name="danmaku_scroll_fixed_velocity">Fixed scroll speed</string>
+    <string name="danmaku_time_offset">Time offset</string>
+    <string name="danmaku_max_on_screen">Max on screen</string>
+    <string name="danmaku_scroll_area_ratio">Scroll area</string>
+    <string name="danmaku_max_scroll_lines">Max scroll rows</string>
+    <string name="danmaku_max_top_lines">Max top rows</string>
+    <string name="danmaku_max_bottom_lines">Max bottom rows</string>
+    <string name="danmaku_line_spacing">Line gap</string>
+    <string name="danmaku_scroll_gap_ratio">Row gap</string>
+    <string name="danmaku_massive_mode">Massive danmaku (allow overlap)</string>
+    <string name="danmaku_show_scroll">Scrolling</string>
+    <string name="danmaku_show_top">Top pinned</string>
+    <string name="danmaku_show_bottom">Bottom pinned</string>
+    <string name="danmaku_show_reverse">Reverse scroll</string>
+    <string name="danmaku_show_positioned">Positioned</string>
+    <string name="danmaku_show_subtitle">Subtitle type</string>
+    <string name="danmaku_show_special">Special type</string>
+    <string name="danmaku_section_appearance">Appearance</string>
+    <string name="danmaku_section_display">Display</string>
+    <string name="danmaku_section_timing">Timing</string>
+    <string name="danmaku_section_density">Density</string>
+    <string name="danmaku_reset">Reset</string>
+
+    <!-- Parse -->
+    <string name="parse">Parse</string>
+    <string name="parse_god">Super</string>
+    <string name="parse_from">Parse from: <xliff:g name="name">%s</xliff:g></string>
+
+    <!-- Push -->
+    <string name="push">Push</string>
+    <string name="push_image" translatable="false">data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCADwAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvN7bxhffFCaRPB+oWZ8KSQX1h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g74M+K1mbfxR4fs9UYLtS5ZNlxH/ALkq4dfoDitbp7mFmtjGvNNudPbbcQtH6NjIP41518fo5NY8G+FfAFsxS88da3DaTbSQy2ULCWdwRzwFX8GNTyfBX4nfCdd/w38bf8JHoqf8yx4w/ertzkrFcDkdwAQoHcml+F9n4v8AiP8AHCLxZ4w8H3Xg6Hwxop020sZ3WSF7yaQmWWGQcOvlhVyOOcZOKaVtbkt30seofFbVo/C/gCS2s9Y07w3dXTRabp9xqUBmt/NcgLEYwDuDKGXFdhptmun6fa2qrGiwRLEFhQRoAoAwqjhRxwB0p11ZW98ipcwRXCK6yKsqBgGByGGe4PQ1PUFhRRRSGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVhePP+RH8Rf9g64/9FNW7WD483HwN4i2RvK/9nXOI413Mx8puAO5NNbgfB/jX4kWV58A/hN8NZdQaw0u40+PVvEl1Dy0NjHI2yMdi7sPlU9XEQ/ir6Q+DPw1vPGOt6f8RfGGljTBZ262/hTwww/d6LZgAK7L/wA92ULk/wAIAHYBfFf2N/2XJtelsfiN47tWeKIRjR9LuoyN4jUIk8in+EBRsB643dMZ+6K1m0tEYwTerCiiisTYKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/Z</string>
+
+    <!-- Setting -->
+    <string name="setting_vod">Vod</string>
+    <string name="setting_live">Live</string>
+    <string name="setting_wall">Wallpaper</string>
+    <string name="setting_player">Player setting</string>
+    <string name="setting_danmaku">Danmaku setting</string>
+    <string name="setting_incognito">Incognito mode</string>
+    <string name="setting_auto_sync">Auto sync watch history</string>
+    <string name="setting_theme_color">Theme color</string>
+    <string name="setting_auto">Auto</string>
+    <string name="setting_custom">Custom</string>
+    <string name="setting_size">Image size</string>
+    <string name="setting_doh">DNS</string>
+    <string name="dns_system">System</string>
+    <string name="dns_custom_doh">Custom DoH…</string>
+    <string name="dns_custom_server">Custom DNS server…</string>
+    <string name="dns_doh_hint">https://doh.example.com/dns-query</string>
+    <string name="dns_doh_info">DoH query URL. If the domain itself cannot be resolved, append bootstrap IPs after it, separated by spaces.</string>
+    <string name="dns_server_hint">223.5.5.5</string>
+    <string name="dns_server_info">Plain DNS server address; the port may be omitted (223.5.5.5:53).</string>
+    <string name="dns_invalid">Invalid address</string>
+    <string name="setting_proxy">Proxy</string>
+    <string name="setting_cache">Cache</string>
+    <string name="setting_backup">Backup</string>
+    <string name="setting_restore">Restore</string>
+    <string name="setting_version">Version</string>
+    <string name="update_latest">Already up to date</string>
+    <string name="update_found">Version %1$s is available</string>
+    <string name="update_downloading">Downloading the update…</string>
+    <string name="update_failed">Update check failed</string>
+    <string name="update_permission">Allow installing apps from this source, then try again</string>
+    <string name="setting_choose">Choose</string>
+    <string name="setting_off">Off</string>
+    <string name="setting_on">On</string>
+
+    <!-- Backup & Restore -->
+    <string name="restore_select">Select backup</string>
+    <string name="restore_success">Restore successful</string>
+    <string name="restore_fail">Restore failed</string>
+    <string name="backup_success">Backup successful</string>
+    <string name="backup_fail">Backup failed</string>
+
+    <!-- Player -->
+    <string name="player">Player</string>
+    <string name="player_render">Render</string>
+    <string name="player_scale">Scale</string>
+    <string name="player_libass">libass</string>
+    <string name="player_caption">Caption style</string>
+    <string name="player_background">Background play</string>
+    <string name="player_audio_decode">Audio software decode</string>
+    <string name="player_video_decode">Video software decode</string>
+    <string name="player_aac_track">Prefer aac track</string>
+    <string name="player_dolby_vision_output">Dolby Vision output</string>
+    <string name="player_audio_pass_through">Audio passthrough</string>
+    <string name="player_video_preset">Video preset</string>
+    <string name="player_windows_fetch">Fetch from Windows</string>
+    <string name="player_windows_fetch_host">Windows host</string>
+    <string name="player_windows_fetch_profile">Quality profile</string>
+    <string name="player_windows_fetch_transcode_only">Transcode only (no picture processing)</string>
+    <string name="player_spider_proxy">Spider proxy (for PC)</string>
+    <string name="player_spider_proxy_address">Local spider address</string>
+    <string name="player_spider_proxy_tip">Fill this address into "Use Android spider proxy" on the PC</string>
+    <string name="windows_fetch_host_empty">Not set</string>
+    <string name="windows_fetch_host_hint">192.168.0.4:8099</string>
+    <string name="windows_fetch_starting">Requesting the stream from Windows…</string>
+    <string name="windows_fetch_failed">Windows fetch failed, playing the source directly</string>
+    <string name="party_windows_fetch_blocked">Watch party is unavailable while fetching from Windows</string>
+    <string name="player_adblock">Remove ads</string>
+    <string name="player_tunnel">Tunnel mode</string>
+    <string name="player_buffer">Buffer time</string>
+    <string name="player_speed">Press speed</string>
+    <string name="player_ua">User-Agent</string>
+    <string name="player_preload_next">Preload next episode</string>
+    <string name="player_preload_cache">Clear preload cache</string>
+    <string name="player_preload_progress">Preload trigger progress</string>
+    <string name="player_preload_cache_percent">Preload cache amount</string>
+    <string name="player_startup_race">Parallel-line start</string>
+    <string name="player_startup_lines">Lines raced at start</string>
+    <string name="player_multi_conn">Multi-connection loading</string>
+    <string name="player_multi_conn_count">Connections</string>
+    <string name="player_list_preload">List preload</string>
+    <string name="player_list_preload_sites">Search preload sites</string>
+    <string name="player_list_preload_history">History preload count</string>
+    <string name="player_list_preload_content">Pre-cache video content</string>
+    <string name="player_list_preload_seconds">Pre-cache duration</string>
+    <string name="player_list_preload_auto_clear">Auto clear cache</string>
+    <string name="preload_cache_cleared">Preload cache cleared</string>
+    <string name="preload_cache_size">Preload cache: %1$s</string>
+
+    <!-- Danmaku -->
+    <string name="danmaku_load">Danmaku load</string>
+    <string name="danmaku_api">Search API</string>
+    <string name="danmaku_api_hint">One URL per line (comma separated also works); multiple are tried in order</string>
+    <string name="danmaku_auto_load">Auto search</string>
+    <string name="danmaku_auto_load_show">Auto-load danmaku (this show)</string>
+    <string name="danmaku_auto_load_show_follow">Auto-load danmaku (this show): follow global</string>
+    <string name="danmaku_auto_load_show_on">Auto-load danmaku (this show): on</string>
+    <string name="danmaku_auto_load_show_off">Auto-load danmaku (this show): off</string>
+    <string name="danmaku_auto_load_show_enabled">Auto-loading enabled for this show only</string>
+    <string name="danmaku_auto_load_show_disabled">Auto-loading disabled for this show only</string>
+    <string name="danmaku_auto_load_show_reset">Back to the global setting</string>
+    <string name="danmaku_auto_load_override_count">%1$d show(s) enabled individually</string>
+    <string name="danmaku_spider_first">Spider first</string>
+    <string name="danmaku_ch_convert">Simplified/Traditional</string>
+    <string name="danmaku_ch_convert_off">Keep original</string>
+    <string name="danmaku_ch_convert_simple">To simplified</string>
+    <string name="danmaku_ch_convert_traditional">To traditional</string>
+    <string name="danmaku_smart_color">Smart color</string>
+    <string name="danmaku_merge">Merge duplicates</string>
+    <string name="danmaku_merge_off">Off</string>
+    <string name="danmaku_associate">360kan auto-associate</string>
+    <string name="danmaku_fallback">Fallback servers</string>
+    <string name="danmaku_fallback_hint">One node per line (comma separated also works); tried in order</string>
+    <string name="danmaku_tmdb_key">TMDB key</string>
+
+    <!-- Search -->
+    <string name="search_keyword">Keywords…</string>
+    <string name="search_record">History</string>
+    <string name="search_suggest">Suggest</string>
+    <string name="search_hot">Hot</string>
+    <string name="search_empty">No results found</string>
+    <string name="search_node_failed">Node source search failed or timed out</string>
+    <string name="search_sort_title">Sort results</string>
+    <string name="search_sort_quality">Quality</string>
+    <string name="search_sort_speed">Speed</string>
+    <string name="search_sort_composite">Balanced</string>
+    <string name="search_sort_button">Sort: %1$s</string>
+
+    <!-- Dialog -->
+    <string name="dialog_edit">Edit</string>
+    <string name="dialog_positive">OK</string>
+    <string name="dialog_negative">Cancel</string>
+    <string name="dialog_select_title">Select chapter</string>
+    <string name="dialog_config_hint">Please enter the config…</string>
+    <string name="dialog_config_name">Please enter the name…</string>
+    <string name="dialog_config_url">Please enter the url…</string>
+
+    <!-- Error -->
+    <string name="error_config_get">Configuration get failed</string>
+    <string name="error_play_next">It\'s the last episode!</string>
+    <string name="error_play_prev">It\'s the first episode!</string>
+    <string name="error_play_parse">Unable to parse url</string>
+    <string name="error_play_drm">This device does not support the required DRM scheme</string>
+    <string name="error_play_url">Unable to load url</string>
+    <string name="error_play_flag">No flag data</string>
+    <string name="error_play_timeout">Timed out</string>
+    <string name="error_play_tvbus">Error code: <xliff:g name="name">%s</xliff:g></string>
+    <string name="error_detail">No play data</string>
+    <string name="error_empty">Nothing here 👀</string>
+
+    <!-- Crash -->
+    <string name="crash_info">An unexpected error occurred.\nSorry for the inconvenience.</string>
+    <string name="crash_restart">Restart app</string>
+    <string name="crash_details">Error details</string>
+    <string name="crash_details_title">Error details</string>
+    <string name="crash_details_close">Close</string>
+
+    <!-- Hint -->
+    <string name="copied">Copied</string>
+
+    <!-- UNIT -->
+    <string name="all">All</string>
+    <string name="yes">Yes</string>
+    <string name="none">None</string>
+    <string name="times">times</string>
+    <string name="lines">lines</string>
+
+    <string-array name="select_decode">
+        <item>Soft</item>
+        <item>Hard</item>
+    </string-array>
+
+    <string-array name="select_dolby_vision_output">
+        <item>Auto</item>
+        <item>Assume supported</item>
+        <item>Assume unsupported</item>
+    </string-array>
+
+    <string-array name="select_video_preset">
+        <item>Off</item>
+        <item>Natural</item>
+        <item>Vivid</item>
+        <item>Clear</item>
+        <item>Bright</item>
+        <item>Cinema</item>
+        <item>Soft</item>
+        <item>Warm</item>
+        <item>Cool</item>
+        <item>Comfort</item>
+        <item>Anime</item>
+        <item>Sport</item>
+        <item>Game</item>
+    </string-array>
+
+    <string-array name="select_windows_fetch_profile">
+        <item>Off</item>
+        <item>Light sharpen</item>
+        <item>Anime4K light restore</item>
+        <item>Anime4K restore</item>
+        <item>Anime4K strong restore</item>
+        <item>Anime4K 2x upscale</item>
+    </string-array>
+
+    <string-array name="select_render">
+        <item>Surface</item>
+        <item>Texture</item>
+    </string-array>
+
+    <string-array name="select_size">
+        <item>Small</item>
+        <item>Medium</item>
+        <item>Large</item>
+        <item>Extra</item>
+    </string-array>
+
+    <string-array name="select_scale">
+        <item>Default</item>
+        <item>16:9</item>
+        <item>4:3</item>
+        <item>Fill</item>
+        <item>Zoom</item>
+    </string-array>
+
+    <string-array name="select_reset">
+        <item>Reset</item>
+        <item>Replay</item>
+    </string-array>
+
+    <string-array name="select_caption">
+        <item>Default</item>
+        <item>System</item>
+    </string-array>
+
+    <string-array name="select_track">
+        <item>Select audio track</item>
+        <item>Select video track</item>
+        <item>Select subtitle track</item>
+    </string-array>
+
+    <!-- Watch party -->
+    <string name="party_title">Watch together</string>
+    <string name="party_tab_detail">Video details</string>
+    <string name="party_tab_chat">Chat</string>
+    <string name="party_not_joined">Not in a watch party. Tap the party button above to create or join.</string>
+    <string name="party_room">Room %s</string>
+    <string name="party_server">Server URL (HTTPS)</string>
+    <string name="party_nickname">Nickname</string>
+    <string name="party_create_key">Create key</string>
+    <string name="party_code">6-character room code (optional when creating)</string>
+    <string name="party_save">Save</string>
+    <string name="party_create">Create room</string>
+    <string name="party_share_sources">Share source configuration with room members</string>
+    <string name="party_join">Join room</string>
+    <string name="party_scan">Scan invite QR code</string>
+    <string name="party_invite_found">Invite read from clipboard</string>
+    <string name="party_invite_joining">Joining the room from the clipboard invite…</string>
+    <string name="history_sync_source_mismatch">The two devices use different sources; history was not synced</string>
+    <string name="sync_server_title">Self-hosted sync server</string>
+    <string name="sync_server_hint">Sync server address, e.g. http://192.168.1.10:9979 or http://host:9979?token=xxx</string>
+    <string name="sync_server_all">Sync both ways</string>
+    <string name="sync_server_push">Upload only</string>
+    <string name="sync_server_pull">Download only</string>
+    <string name="sync_server_empty">Enter a server address first</string>
+    <string name="sync_server_invalid">Invalid server address</string>
+    <string name="sync_server_all_done">Synced with the server</string>
+    <string name="sync_server_push_done">History uploaded to the server</string>
+    <string name="sync_server_pull_done">History merged from the server</string>
+    <string name="sync_server_fail">Could not reach the sync server</string>
+    <string name="party_members">Members</string>
+    <string name="party_chat_hint">Message</string>
+    <string name="party_unread">%d unread messages · tap chat to mark read</string>
+    <string name="party_unread_zero">No unread messages</string>
+    <string name="party_send">Send</string>
+    <string name="party_mic_on">Microphone on</string>
+    <string name="party_mic_off">Microphone muted</string>
+    <string name="party_mute">Mute</string>
+    <string name="party_unmute">Unmute</string>
+    <string name="party_audio_route">Audio output</string>
+    <string name="party_route_failed">Unable to switch audio output</string>
+    <string name="party_duck">Lower video volume while someone speaks</string>
+    <string name="party_members_hint">Tap a member name to adjust their voice volume</string>
+    <string name="party_remote_volume">%1$s\'s voice volume</string>
+    <string name="party_remote_volume_value">%1$d%%</string>
+    <string name="party_remote_volume_reset">Reset to 100%%</string>
+    <string name="party_remote_volume_hint">Adjusts only the other person\'s voice; movie audio is unchanged.</string>
+    <string name="party_mix">Audio balance</string>
+    <string name="party_mix_title">Voice / video balance</string>
+    <string name="party_mix_value">Voice %1$d%% · Video %2$d%%</string>
+    <string name="party_mix_video">More video</string>
+    <string name="party_mix_voice">More voice</string>
+    <string name="party_mix_hint">Drag to set how loud room members are against the movie audio: the middle is 1:1, the ends are video only and voice only.</string>
+    <string name="party_mix_reset">Reset to 1:1</string>
+    <string name="party_chat_popups">Show chat message popups</string>
+    <string name="party_request_control">Request control</string>
+    <string name="party_manage">Manage members</string>
+    <string name="party_share">Share invite</string>
+    <string name="party_leave">Leave</string>
+    <string name="party_close">End room</string>
+    <string name="party_waiting">Waiting for the host to switch video…</string>
+    <string name="party_following">Following %s</string>
+    <string name="party_controller">You are syncing playback</string>
+    <string name="party_can_control">You can control · %s is syncing</string>
+    <string name="party_source_missing">This device cannot find the room media source</string>
+    <string name="party_source_not_shareable">A local source address cannot be shared; the room will still be created</string>
+    <string name="party_source_import_failed">Unable to import the host source; this device cannot play the room media</string>
+    <string name="party_source_not_shared">The host did not share a usable VOD configuration URL</string>
+    <string name="party_source_wrong_config">The shared configuration does not contain the room media source</string>
+    <string name="party_source_download_failed">Unable to import the host VOD configuration</string>
+    <string name="party_control_denied">Ask the host for playback control</string>
+    <string name="party_config_saved">Watch party settings saved</string>
+    <string name="party_invalid_config">Enter an HTTPS server URL and a nickname</string>
+    <string name="party_invalid_server">Enter a valid server URL (HTTPS, or HTTP on a trusted LAN)</string>
+    <string name="party_invalid_nickname">Enter a nickname</string>
+    <string name="party_livekit_missing">Server has no LiveKit configured; real-time sync and voice are unavailable</string>
+    <string name="party_livekit_unreachable">Cannot connect to the real-time service (%1$s): %2$s. Check LIVEKIT_URL and that ports 7880/7881/UDP 50000-50100 are reachable from this device.</string>
+    <string name="party_transfer_control">Give playback control</string>
+    <string name="party_reclaim_control">Sync from this device</string>
+    <string name="party_grant_control">Grant playback control</string>
+    <string name="party_revoke_control">Revoke playback control</string>
+    <string name="party_mute_all">Mute all members</string>
+    <string name="party_manage_member">Select member</string>
+    <string name="party_block_mic">Block microphone</string>
+    <string name="party_allow_mic">Allow microphone</string>
+    <string name="party_kick">Remove from room</string>
+    <string name="party_badge_host">[Host]</string>
+    <string name="party_badge_control">[Can control]</string>
+    <string name="party_badge_syncing">[Syncing]</string>
+    <string name="party_badge_muted">[Muted]</string>
+    <string name="party_closed_playback_idle">The room was closed after 30 minutes without playback</string>
+    <string name="party_closed_host">The host ended the watch party</string>
+    <string name="party_closed_generic">The watch party room has closed</string>
+    <!-- Device migration -->
+    <string name="migration_export">Export to another device</string>
+    <string name="migration_import">Import device data</string>
+    <string name="migration_password_hint">Migration password (at least 8 characters)</string>
+    <string name="migration_password_message">Enter the password used to encrypt this migration file.</string>
+    <string name="migration_password_short">Use at least 8 characters</string>
+    <string name="migration_replace">Replace selected categories (default: merge)</string>
+    <string name="migration_legacy_warning">This is an unencrypted legacy backup. Review the categories before importing.</string>
+    <string name="migration_choose_file">Choose destination</string>
+    <string name="migration_start_import">Import</string>
+    <string name="migration_select_one">Select at least one category</string>
+    <string name="migration_export_success">Encrypted migration file created</string>
+    <string name="migration_import_success">Import completed. Restart the app if an open page still uses old settings.</string>
+    <string name="migration_share">Share file</string>
+    <string name="migration_failed">Migration failed</string>
+
+    <string-array name="migration_categories">
+        <item>Sources, live sources and configurations</item>
+        <item>Favorites</item>
+        <item>Playback history, progress and track selection</item>
+        <item>Player, danmaku, theme and network preferences</item>
+        <item>Plugin data and cloud drive credentials</item>
+        <item>Registered WebView cookies</item>
+        <item>Watch Party server, nickname and creation key</item>
+        <item>Discovered casting and device records</item>
+        <item>Other unknown plugin preferences</item>
+    </string-array>
+
+    <string name="node_source_trust_title">Run remote Node source?</string>
+    <string name="node_source_trust_message">This source downloads and runs remotely updated code with PickTV app permissions. Only continue if you trust its publisher.</string>
+    <string name="node_source_runtime">Node runtime</string>
+    <string name="node_source_status_detail">Version: %1$s\nStatus: %2$s\nStage: %3$s\nMessage: %4$s</string>
+    <string name="node_source_status_ok">Ready</string>
+    <string name="node_source_action_done">Node runtime operation completed</string>
+    <string name="ass_secondary_choose">Choose secondary ASS subtitle</string>
+    <string name="ass_secondary_adjust">Adjust secondary subtitle</string>
+    <string name="ass_secondary_close">Close secondary subtitle</string>
+    <string name="ass_secondary_load_failed">Unable to load secondary ASS subtitle</string>
+    <string name="subtitle_search">Search subtitles</string>
+    <string name="subtitle_search_api_title">Subtitle search token</string>
+    <string name="subtitle_no_token">Set the assrt API token first</string>
+    <string name="subtitle_no_key">Set the %1$s key first</string>
+    <string name="subtitle_source_no_key_needed">This source needs no key</string>
+    <string name="subtitle_opensubtitles_quota">OpenSubtitles downloads left today: %1$d</string>
+    <string name="subtitle_apply_primary">Set as primary subtitle</string>
+    <string name="subtitle_apply_secondary">Set as secondary subtitle</string>
+    <string name="subtitle_secondary_applied">Set as the secondary subtitle</string>
+    <string name="subtitle_secondary_cleared">Cleared the secondary subtitle</string>
+    <string name="subtitle_secondary_unsupported">Secondary subtitle is unavailable here</string>
+    <string name="subtitle_apply_failed">Unable to apply subtitle</string>
+    <string name="subtitle_apply_start_first">Start playback first</string>
+    <string name="subtitle_setting">Subtitle settings</string>
+    <string name="subtitle_section_appearance">Appearance</string>
+    <string name="subtitle_section_adjust">Adjust</string>
+    <string name="subtitle_section_offset">Delay</string>
+    <string name="subtitle_section_advanced">Advanced</string>
+    <string name="subtitle_reset">Reset</string>
+    <string name="subtitle_style_mode">Style</string>
+    <string name="subtitle_style_original">Original</string>
+    <string name="subtitle_style_system">System</string>
+    <string name="subtitle_style_custom">Custom</string>
+    <string name="subtitle_system_setting">Open system caption settings</string>
+    <string name="subtitle_font">Font</string>
+    <string name="subtitle_font_default">Default</string>
+    <string name="subtitle_font_import">Import font</string>
+    <string name="subtitle_font_import_failed">Unable to import font</string>
+    <string name="subtitle_size">Text size</string>
+    <string name="subtitle_position">Position</string>
+    <string name="subtitle_offset">Delay</string>
+    <string name="subtitle_text_color">Text color</string>
+    <string name="subtitle_text_opacity">Text opacity</string>
+    <string name="subtitle_edge_type">Edge</string>
+    <string name="subtitle_edge_none">None</string>
+    <string name="subtitle_edge_outline">Outline</string>
+    <string name="subtitle_edge_shadow">Shadow</string>
+    <string name="subtitle_edge_color">Edge color</string>
+    <string name="subtitle_edge_opacity">Edge opacity</string>
+    <string name="subtitle_edge_width">Edge width</string>
+    <string name="subtitle_shadow_strength">Shadow strength</string>
+    <string name="subtitle_background_color">Background</string>
+    <string name="subtitle_background_opacity">Background opacity</string>
+    <string name="subtitle_background_transparent">Transparent</string>
+    <string name="subtitle_background_dim">Dim</string>
+    <string name="subtitle_background_black">Black</string>
+    <string name="subtitle_background_gray">Gray</string>
+    <string name="subtitle_secondary_embedded">Auto secondary from embedded track</string>
+    <string name="subtitle_section_primary">Primary</string>
+    <string name="subtitle_section_secondary">Secondary</string>
+    <string name="subtitle_secondary_delay">Secondary delay</string>
+    <string name="subtitle_color_gray">Gray</string>
+    <string name="subtitle_mark_primary">Primary</string>
+    <string name="subtitle_mark_secondary">Secondary</string>
+    <string name="subtitle_summary">Primary: %1$s · Secondary: %2$s</string>
+    <string name="subtitle_summary_off">Off</string>
+    <string name="subtitle_primary_applied">Set as the primary subtitle</string>
+    <string name="subtitle_media3_renderer">Use Media3 subtitle renderer</string>
+    <string name="subtitle_media3_renderer_hint">Off: ASS/SSA is rendered by the built-in libass (default). Secondary subtitles always use libass.</string>
+    <string name="subtitle_secondary_enable">Enable secondary subtitle</string>
+    <string name="subtitle_secondary_position">Secondary position</string>
+    <string name="subtitle_secondary_scale">Secondary size</string>
+    <string name="subtitle_secondary_alpha">Secondary opacity</string>
+    <string name="subtitle_color_white">White</string>
+    <string name="subtitle_color_yellow">Yellow</string>
+    <string name="subtitle_color_cyan">Cyan</string>
+    <string name="subtitle_color_green">Green</string>
+    <string name="subtitle_color_orange">Orange</string>
+    <string name="subtitle_color_pink">Pink</string>
+    <string name="subtitle_color_red">Red</string>
+    <string name="subtitle_color_blue">Blue</string>
+    <string-array name="node_source_actions">
+        <item>Open configuration center</item>
+        <item>Check for updates</item>
+        <item>Restart runtime</item>
+        <item>Clear source cache</item>
+    </string-array>
+
+    <string name="local_node_title">Local Node services</string>
+    <string name="local_node_empty">No local Node projects</string>
+    <string name="local_node_add">Add</string>
+    <string name="local_node_sample">Sample</string>
+    <string name="local_node_add_title">Add local Node project</string>
+    <string name="local_node_add_url">From URL</string>
+    <string name="local_node_add_file">From local file</string>
+    <string name="local_node_name_hint">Name (optional)</string>
+    <string name="local_node_url_hint">Project URL (.zip or .js)</string>
+    <string name="local_node_url_required">Enter a project URL</string>
+    <string name="local_node_imported">Local Node project imported</string>
+    <string name="local_node_sample_created">Sample service created</string>
+    <string name="local_node_started">Local Node service started</string>
+    <string name="local_node_stopped">Local Node service stopped</string>
+    <string name="local_node_start">Start</string>
+    <string name="local_node_stop">Stop</string>
+    <string name="local_node_open">Open web page</string>
+    <string name="local_node_logs">View logs</string>
+    <string name="local_node_logs_title">Logs · %1$s</string>
+    <string name="local_node_log_empty">No logs yet</string>
+    <string name="local_node_delete">Delete project</string>
+    <string name="local_node_delete_confirm">Delete project %1$s? Its files will be removed.</string>
+    <string name="local_node_stop_all">Stop all</string>
+    <string name="local_node_foreground_text">%1$d service(s) running</string>
+    <string name="local_node_item">%1$s · %2$s · port %3$d</string>
+    <string name="local_node_item_no_port">%1$s · %2$s</string>
+    <string name="local_node_state_stopped">Stopped</string>
+    <string name="local_node_state_starting">Starting</string>
+    <string name="local_node_state_running">Running</string>
+    <string name="local_node_state_stopping">Stopping</string>
+    <string name="local_node_state_failed">Failed</string>
+    <string name="local_node_auto_start">Auto-start with app</string>
+    <string name="local_node_auto_start_off">Disable auto-start</string>
+    <string name="local_node_auto_start_enabled">Auto-start enabled</string>
+    <string name="local_node_auto_start_disabled">Auto-start disabled</string>
+    <string name="local_node_auto_badge">Auto</string>
+    <string name="local_node_update">Check for updates</string>
+    <string name="local_node_update_up_to_date">Already up to date</string>
+    <string name="local_node_update_confirm">Update %1$s from GitHub? Latest commit: %2$s. The service will restart; your config and dependencies are kept.</string>
+    <string name="local_node_update_confirm_unknown">Could not reach GitHub to check %1$s. Try updating anyway?</string>
+    <string name="local_node_update_done">Local Node project updated</string>
+    <string name="local_node_update_done_commit">Updated to %1$s</string>
+    <string name="local_node_update_failed">Update failed: %1$s</string>
+
+    <!-- Offline download -->
+    <string name="offline_notification_channel">Offline downloads</string>
+    <string name="offline_notification_channel_desc">Progress of offline downloads</string>
+    <string name="offline_notification_title">Downloading episodes</string>
+
+    <!-- Offline library -->
+    <string name="offline_title">Offline</string>
+    <string name="offline_entry">Offline cache</string>
+    <string name="play_offline">Cache</string>
+    <string name="offline_empty">No offline videos yet</string>
+    <string name="offline_usage">Used %1$s</string>
+    <string name="offline_state_waiting">Waiting</string>
+    <string name="offline_state_downloading">Downloading %1$d%%</string>
+    <string name="offline_state_paused">Paused %1$d%%</string>
+    <string name="offline_state_completed">Completed %1$d MB</string>
+    <string name="offline_state_failed">Download failed</string>
+    <string name="offline_action_play">Play</string>
+    <string name="offline_action_pause">Pause</string>
+    <string name="offline_action_resume">Resume</string>
+    <string name="offline_action_continue">Continue</string>
+    <string name="offline_continue_empty">No finished episode to play</string>
+    <string name="offline_action_delete">Delete</string>
+    <string name="offline_delete_title">Delete download</string>
+    <string name="offline_delete_message">Delete “%1$s”?</string>
+    <string name="offline_cache_hint">%1$d episodes. Choose what to cache.</string>
+    <string name="offline_cache_current">Cache this episode</string>
+    <string name="offline_cache_all">Cache all episodes</string>
+    <string name="offline_cache_range">Cache selected range</string>
+    <string name="offline_range_from">From</string>
+    <string name="offline_range_to">To</string>
+
+    <string name="offline_group_summary">%1$d episodes · %2$d completed</string>
+    <string name="offline_cache_result">Queued %1$d, skipped %2$d</string>
+    <string name="offline_danmaku_batch">Download danmaku</string>
+    <string name="offline_action_danmaku">Danmaku</string>
+    <string name="offline_danmaku_running">Downloading danmaku…</string>
+    <string name="offline_danmaku_busy">A danmaku download is already running</string>
+    <string name="offline_danmaku_none">Every offline video already has danmaku</string>
+    <string name="offline_danmaku_progress">Danmaku %1$d/%2$d</string>
+    <string name="offline_danmaku_result">Downloaded danmaku for %1$d of %2$d videos</string>
+    <string name="danmaku_default_set">Set as this show\'s default danmaku source</string>
+    <string name="danmaku_default_cleared">Default danmaku source removed</string>
+    <string name="danmaku_reference_set">Set as this show\'s default danmaku source, and corrected the episode numbers: video %1$d &lt;-&gt; danmaku %2$d</string>
+    <string name="danmaku_reference_same">Set as this show\'s default danmaku source (episode numbers already match)</string>
+    <string name="danmaku_reference_unavailable">Set as this show\'s default danmaku source (episode number not recognized, nothing corrected)</string>
+    <string name="danmaku_reference_cleared">Removed this show\'s default danmaku source and episode correction</string>
+
+    <!-- Playback commands -->
+    <string name="command_title">Commands</string>
+    <string name="command_hint">Playback command (e.g. seek +90)</string>
+    <string name="command_run">Run</string>
+    <string name="command_save">Save as button</string>
+    <string name="command_supported">Available: seek, pause, speed, volume, loop-file, sub-delay, audio-delay. e.g. seek +90, seek 50 absolute-percent, cycle pause, set speed 1.5, add volume -10</string>
+    <string name="command_saved">Saved as a command button</string>
+    <string name="command_empty">Enter a command first</string>
+    <string name="command_unavailable">This playback cannot run the command</string>
+    <string name="command_unsupported">Unsupported command, check the syntax</string>
+    <string name="command_delete">Delete command</string>
+    <string name="audio_info_source">Source: %1$s · %2$s · %3$s</string>
+    <string name="audio_info_output">Output: %1$s · %2$s</string>
+    <string name="audio_info_output_unknown">Unknown output</string>
+    <string name="audio_info_grade_hi_res">Hi-Res lossless</string>
+    <string name="audio_info_grade_lossless">Lossless</string>
+    <string name="audio_info_grade_compressed">Compressed</string>
+    <string name="audio_info_grade_unknown">Unknown</string>
+    <string name="audio_info_note_compressed">The source is already lossy: a higher-bitrate Bluetooth codec cannot restore detail</string>
+    <string name="audio_info_note_link_high">The link reaches 96 kHz or more, so LHDC 5.0 / LDAC class codecs can carry this in full; the app cannot read which codec is active</string>
+    <string name="audio_info_note_link_low">The link is capped at %1$s, so a high-bitrate codec cannot be used</string>
+    <string name="video_info_source">Picture: %1$s</string>
+    <string name="video_info_output">Output: %1$s</string>
+    <string name="video_info_output_unknown">Unknown yet</string>
+    <string name="video_info_native">%1$s (native)</string>
+    <string name="video_info_scaled">%1$s (scaled)</string>
+    <string name="video_info_bitrate_estimate">Estimated bitrate: about %1$s (size ÷ duration)</string>
+    <string name="video_info_display">Display: %1$s</string>
+    <string name="video_info_display_sdr">no HDR support</string>
+    <string name="video_info_display_active">HDR on</string>
+</resources>

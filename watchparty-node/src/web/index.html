@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一起看 · watchparty</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">一起看 <span class="sub">watchparty</span></div>
+  <div id="header-info" class="header-info"></div>
+</header>
+
+<main>
+  <section id="view-home" class="view">
+    <div class="card">
+      <h2>昵称</h2>
+      <input id="nickname" class="input" placeholder="你的昵称（1-24 字）" maxlength="24">
+    </div>
+    <div class="card">
+      <h2>创建房间</h2>
+      <label class="row"><span>媒体来源</span>
+        <select id="create-mode" class="input">
+          <option value="url">URL 直连</option>
+          <option value="site">站点资源（PeekPro 内部站点）</option>
+        </select>
+      </label>
+      <div id="create-url-fields">
+        <label class="row"><span>媒体 URL</span><input id="create-url" class="input" placeholder="http(s)://... 视频地址（m3u8/mp4 等）"></label>
+        <label class="row"><span>标题</span><input id="create-title" class="input" placeholder="可选，如：剧集名称"></label>
+        <label class="row"><span>选集</span><textarea id="create-episodes" class="input" rows="3" placeholder="可选，每行一条：名称|url"></textarea></label>
+      </div>
+      <div id="create-site-fields" class="hidden">
+        <label class="row"><span>站点 key</span><input id="create-sitekey" class="input" list="sitekey-list" placeholder="如 nodejs_site1 / nodejs_site2"><datalist id="sitekey-list"></datalist></label>
+        <label class="row"><span>影片 ID</span><input id="create-vodid" class="input" placeholder="该站点内的影片/剧集 ID（vodId）"></label>
+        <label class="row"><span>片名</span><input id="create-vodname" class="input" placeholder="可选，显示用"></label>
+      </div>
+      <label class="row"><span>创建密钥</span><input id="create-key" class="input" value="watchparty"></label>
+      <label class="row check"><input type="checkbox" id="create-peekpro" checked> 同时在本机 PeekPro 播放（本电脑）</label>
+      <div id="home-hint" class="dim"></div>
+      <button id="btn-create" class="btn primary">创建房间</button>
+    </div>
+    <div class="card">
+      <h2>加入房间</h2>
+      <label class="row"><span>房间码</span><input id="join-code" class="input code" placeholder="6 位房间码" maxlength="6"></label>
+      <label class="row check"><input type="checkbox" id="join-peekpro" checked> 同时在本机 PeekPro 播放（本电脑）</label>
+      <button id="btn-join" class="btn primary">加入房间</button>
+    </div>
+    <div id="home-error" class="error"></div>
+  </section>
+
+  <section id="view-room" class="view hidden">
+    <div class="room-grid">
+      <div class="col-main">
+        <div class="card">
+          <div class="room-head">
+            <h2>房间 <span id="room-code" class="code big"></span></h2>
+            <button id="btn-leave" class="btn danger small">离开</button>
+          </div>
+          <div id="playback" class="playback">
+            <div class="p-title" id="p-title">—</div>
+            <div class="p-meta" id="p-meta"></div>
+            <div class="p-meta" id="p-resolve"></div>
+            <div class="p-progress"><input id="p-range" class="range" type="range" min="0" max="1000" value="0"><span id="p-time" class="p-time">0:00 / 0:00</span></div>
+            <div class="p-controls">
+              <button id="p-prev" class="btn" title="上一集">⟨⟨</button>
+              <button id="p-play" class="btn primary wide">播放</button>
+              <button id="p-next" class="btn" title="下一集">⟩⟩</button>
+              <button id="p-seek-back" class="btn">-10s</button>
+              <button id="p-seek-fwd" class="btn">+10s</button>
+              <select id="p-speed" class="input speed">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2.0x</option>
+              </select>
+            </div>
+          </div>
+          <div class="chat-panel">
+            <div id="chat-list" class="chat-list"></div>
+            <div class="chat-input-row">
+              <input id="chat-text" class="input" placeholder="发消息…" maxlength="500">
+              <button id="btn-chat" class="btn primary">发送</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-side">
+        <div class="card">
+          <h2>成员（<span id="member-count">0</span>）</h2>
+          <div id="member-list" class="member-list"></div>
+        </div>
+      </div>
+    </div>
+    <div id="room-error" class="error"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>

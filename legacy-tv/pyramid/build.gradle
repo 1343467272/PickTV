@@ -1,0 +1,70 @@
+plugins {
+    id 'com.android.library'
+    id 'com.chaquo.python'
+}
+
+android {
+    compileSdk 33
+
+    defaultConfig {
+        minSdkVersion 17
+        targetSdkVersion 28
+        python {
+            // Chaquopy 12 is the newest release still supporting minSdk 19, and it
+            // targets Python 3.8 only. Python 3.9+ requires Chaquopy 13+ (minSdk 21),
+            // so the API 19 build must stay on 3.8 even though the main app uses 3.10.
+            def buildPythonPath = System.getenv("PICKTV_LEGACY_BUILD_PYTHON")
+            if (buildPythonPath) buildPython(buildPythonPath)
+            pip {
+                install "lxml"
+                install "ujson"
+                install "pyquery==2.0.2"
+                install "requests"
+                install "jsonpath"
+                install "cachetools"
+                install 'pycryptodome'
+                install 'beautifulsoup4'
+            }
+        }
+    }
+
+    flavorDimensions "mode"
+    productFlavors {
+        legacy {
+            dimension "mode"
+            ndk { abiFilters "armeabi-v7a" }
+        }
+    }
+
+    buildTypes {
+        debug {
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    sourceSets {
+        main{
+            // Android代码模块
+            setRoot "src/main"
+            // Python代码模块，也就是你的Python源码所在项目中的文件夹
+            python.srcDirs = ["src/python"]
+        }
+    }
+
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+        disable 'ExpiredTargetSdkVersion'
+    }
+}
+
+dependencies {
+
+}

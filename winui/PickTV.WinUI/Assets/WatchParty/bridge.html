@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PickTV Watch Party</title>
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+/* 不要 display:none：部分 WebView2 版本不会播放未参与布局的媒体元素。
+   用 1px/透明保留在布局中，既看不见也不影响播放。 */
+audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<script src="livekit-client.umd.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var LK = window.LivekitClient;
+  var TOPIC = 'picktv.watchparty.v1';
+  var room = null;
+  var micEnabled = false;
+  var remoteTracks = {};   // identity -> RemoteAudioTrack
+  var remoteVolumes = {};  // identity -> gain (0..2)
+
+  function post(message) {
+    try { window.chrome.webview.postMessage(message); } catch (e) { }
+  }
+  function log(message) { post({ type: 'log', message: String(message) }); }
+  function fail(message) { post({ type: 'error', message: String(message == null ? '' : message) }); }
+
+  function applyVolume(identity) {
+    var track = remoteTracks[identity];
+    if (!track) return;
+    var volume = remoteVolumes[identity];
+    if (volume == null) volume = 1;
+    try {
+      // LiveKit 的 RemoteAudioTrack.setVolume 支持 >1（内部走 Web Audio gain），
+      // 必须调用它才会初始化/使用 AudioContext。
+      track.setVolume(volume);
+      log('volume applied identity=' + identity + ' volume=' + volume);
+    } catch (e) {
+      log('volume apply failed: ' + (e && e.message || e));
+    }
+  }
+
+  function attachTrack(track, participant) {
+    if (!track || track.kind !== 'audio') return;
+    var identity = participant && participant.identity;
+    if (identity) {
+      remoteTracks[identity] = track;
+    }
+
+    try {
+      var el = track.attach();
+      el.autoplay = true;
+      el.muted = false;
+      el.setAttribute('playsinline', '');
+      document.body.appendChild(el);
+      var p = el.play();
+      if (p && p.then) {
+        p.then(function () { log('audio play ok from=' + identity); })
+         .catch(function (err) { log('audio play rejected: ' + (err && err.message || err)); });
+      }
+      log('audio attached from=' + identity + ' muted=' + el.muted + ' volume=' + el.volume);
+      // 立刻按用户设定/默认增益应用一次（同时触发 Web Audio 通路）。
+      applyVolume(identity);
+    } catch (e) {
+      log('attach audio failed: ' + (e && e.message || e));
+    }
+  }
+
+  async function connect(url, token) {
+    try {
+      log('sdk=' + (typeof LK) + ' url=' + url + ' token=' + (token ? token.length : 0));
+      await disconnect();
+      room = new LK.Room({ adaptiveStream: true, dynacast: true });
+      room.on(LK.RoomEvent.DataReceived, function (payload, participant, kind, topic) {
+        if (topic && topic !== TOPIC) return;
+        var text = '';
+        try { text = new TextDecoder('utf-8').decode(payload); } catch (e) { return; }
+        post({ type: 'data', payload: text });
+      });
+      room.on(LK.RoomEvent.ActiveSpeakersChanged, function (speakers) {
+        post({ type: 'speakers', identities: (speakers || []).map(function (s) { return s.identity; }) });
+      });
+      room.on(LK.RoomEvent.TrackSubscribed, function (track, pub, participant) {
+        log('track subscribed kind=' + (track && track.kind) + ' from=' + (participant && participant.identity));
+        attachTrack(track, participant);
+      });
+      room.on(LK.RoomEvent.TrackPublished, function (pub, participant) {
+        log('track published kind=' + (pub && pub.kind) + ' from=' + (participant && participant.identity));
+      });
+      room.on(LK.RoomEvent.LocalTrackPublished, function (pub) {
+        log('local track published kind=' + (pub && pub.kind));
+      });
+      room.on(LK.RoomEvent.TrackUnsubscribed, function (track, pub, participant) {
+        var identity = participant && participant.identity;
+        if (identity) delete remoteTracks[identity];
+        try { track.detach().forEach(function (el) { el.remove(); }); } catch (e) { }
+      });
+      room.on(LK.RoomEvent.Disconnected, function () {
+        room = null; micEnabled = false; remoteTracks = {}; log('disconnected'); post({ type: 'disconnected' });
+      });
+      await room.connect(url, token);
+      try {
+        room.remoteParticipants.forEach(function (p) {
+          log('remote=' + p.identity + ' audioPubs=' + p.audioTrackPublications.size);
+          p.audioTrackPublications.forEach(function (pub) { if (pub.track) attachTrack(pub.track, p); });
+        });
+        if (typeof room.startAudio === 'function') {
+          try { await room.startAudio(); log('startAudio ok'); } catch (e) { log('startAudio failed: ' + (e && e.message || e)); }
+        }
+      } catch (e) { log('post-connect scan failed: ' + (e && e.message || e)); }
+      log('connected remote=' + room.remoteParticipants.size);
+      post({ type: 'connected' });
+    } catch (e) {
+      log('connect error: ' + ((e && e.stack) || (e && e.message) || e));
+      fail('LiveKit 连接失败: ' + ((e && e.message) || e));
+    }
+  }
+
+  async function disconnect() {
+    if (room) { try { await room.disconnect(); } catch (e) { } room = null; }
+    micEnabled = false;
+    remoteTracks = {};
+    var nodes = document.querySelectorAll('audio');
+    for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+  }
+
+  async function setMicrophone(enabled) {
+    log('setMicrophone ' + enabled + ' room=' + (!!room));
+    if (!room) { fail('语音尚未连接'); return; }
+    try {
+      await room.localParticipant.setMicrophoneEnabled(!!enabled);
+      micEnabled = !!enabled;
+      log('mic ok ' + micEnabled);
+      post({ type: 'mic', enabled: micEnabled });
+    } catch (e) {
+      log('mic error: ' + ((e && e.stack) || (e && e.message) || e));
+      fail('麦克风切换失败: ' + ((e && e.message) || e));
+    }
+  }
+
+  function setVolume(identity, volume) {
+    var value = Number(volume);
+    if (!isFinite(value)) value = 1;
+    value = Math.max(0, Math.min(2, value));
+    remoteVolumes[identity] = value;
+    applyVolume(identity);
+    post({ type: 'volume', identity: identity, volume: value });
+  }
+
+  window.chrome.webview.addEventListener('message', function (event) {
+    var m = event.data || {};
+    if (m.cmd === 'connect') { connect(m.url, m.token); }
+    else if (m.cmd === 'disconnect') { disconnect(); }
+    else if (m.cmd === 'mic') { setMicrophone(m.enabled); }
+    else if (m.cmd === 'volume') { setVolume(m.identity, m.volume); }
+  });
+
+  post({ type: 'ready' });
+})();
+</script>
+</body>
+</html>
